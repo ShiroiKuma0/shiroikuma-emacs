@@ -5,6 +5,68 @@ built on top of stock GNU Emacs, one section per fork release, newest first, eac
 upstream commit it is rebased on. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 白い熊 GNU Emacs 32.0.50+2026-11-29.09-52.gd7d730f5+006 — 2026-11-29
+
+**Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
+commit `d7d730f5aa7` (2026-11-29 09:52 UTC, *"'makefile-mode': show buffer when warning at save
+time"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
+`versionName 32.0.50+2026-11-29.09-52.gd7d730f5+006`, `versionCode 320050006`, `arm64-v8a`,
+`minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+005` as an ordinary update.
+
+### Fork changes
+
+- **None in the fork layer.** This release is a pure upstream sync: the four fork commits were
+  rebased onto the new base without a conflict, and the installed-id patch list, the 白い熊 GNU
+  Emacs UI page, Export / Import and the automation contract are byte-for-byte what `+005` shipped.
+- The build ran with a fresh `./configure` (upstream reworked `configure.ac`); the dependency set
+  in `emacs_deps/` is unchanged.
+
+### Upstream since `f0430371`
+
+772 upstream commits (2026-09-13 → 2026-11-29).
+
+**Android port and build**
+
+- *Fix the Android build* — `src/fileio.c` now includes `treesit.h` on Android too; a tree-sitter
+  change had broken the Android compile in between. The same commit adds `java/wrap.sh`, the NDK's
+  stock ASan wrapper script, which nothing references and which is not packaged.
+- `configure.ac` lost 184 lines in a malloc clean-up: `gmalloc`, `GNU_MALLOC` and `ralloc` are now
+  MS-DOS only, and the probes for old glibc malloc hooks, `sbrk`, `aligned_alloc`,
+  `sys/vlimit.h` and `BROKEN_GET_CURRENT_DIR_NAME` are gone; `-Wvla` is no longer suppressed.
+  Android already used the system allocator, and no option the fork passes moved.
+- No change to `java/*.java`, `java/Makefile.in`, `java/AndroidManifest.xml.in`, `src/android*`,
+  `src/sfnt*`, `lisp/term/android-win.el`, `cross/`, `exec/` or the dependency script.
+- `.gitignore` gained rules for `*.i`, `*.s`, `*.patch`, `*.diff`, `*.rej`, bundles and root-level
+  archives.
+
+**Emacs itself** (from `etc/NEWS`)
+
+- **The regexp engine now matches in linear time** (full memoization of failures).
+- **Unicode 18.0.**
+- Support for the **Kitty Keyboard Protocol**; overline on text terminals; underline, overline and
+  strike-through can scale with the text.
+- New library **`refactor`** — the generic code-action machinery moved out of Eglot.
+- New faces `header-line-emphasis` and `mode-line-recursive-edit`; `%e` in the mode line warns
+  when memory is low; a dialog with too many items degrades gracefully.
+- `make-network-process` can set TCP keepalive options; new default for
+  `backup-by-copying-when-privileged-mismatch`.
+- **Tramp:** new method `wslc`; stricter `~USER` expansion; `tramp-archive.el` and the `afp` and
+  `gdrive` methods removed.
+- **VC / Diff:** new options `vc-dir-simple-unmark-all-files` and
+  `vc-quick-select-current-working-tree`; `diff-switches` includes `-r`; Diff mode's new `f`
+  command jumps to the old source.
+- **SHR / browse-url:** consistent list indentation, `<ol>` attributes, numeric prefixes for
+  `shr-next-link` / `shr-previous-link`; `browse-url-chromium` / `browse-url-chrome` can open new
+  windows.
+- **Gnus / mail:** non-ASCII IMAP search queries (RFC 9755), `nnimap-native-utf8`, auth-source
+  support in `imap.el`, MML can generate unobtrusive signatures.
+- **Other:** Kyrgyz language environment and input method; Desktop saves and restores
+  `buffer-list`; `use-package`'s `:ensure t` installs only at run time; Ruff messages in
+  `compilation-mode`; Calc's mass unit `stone`; `number-to-roman` / `roman-to-number`; a `LESSP`
+  parameter for `directory-files-recursively`; `column-ignore-props`; D-Bus error handlers for
+  asynchronous calls; more accurate Common Lisp parsing in Lisp mode; Speedbar keybinding and
+  option clean-ups; `byte-compile-file` ignores `.dir-locals.el`.
+
 ## 白い熊 GNU Emacs 32.0.50+2026-09-13.02-35.gf0430371+005 — 2026-09-13
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
