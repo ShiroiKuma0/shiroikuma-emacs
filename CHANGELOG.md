@@ -5,6 +5,71 @@ built on top of stock GNU Emacs, one section per fork release, newest first, eac
 upstream commit it is rebased on. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 白い熊 GNU Emacs 32.0.50+2026-12-07.01-48.g4efa8317+008 — 2026-12-07
+
+**Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
+commit `4efa8317a25` (2026-12-07 01:48 UTC, a merge of Savannah's `master`), `AC_INIT` version
+`32.0.50`, F-Droid `Version-code:` slot `320050000`.
+`versionName 32.0.50+2026-12-07.01-48.g4efa8317+008`, `versionCode 320050008`, `arm64-v8a`,
+`minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+006` as an ordinary update.
+
+### Fork changes
+
+- **None in the fork layer.** This release is a pure upstream sync, made in two steps: the six fork
+  commits were rebased onto `2bdf5612` (2026-12-02, built as `+007`, which was tested but not
+  published) and then onto `4efa8317`, both times without a conflict. The installed-id patch list,
+  the 白い熊 GNU Emacs UI page, Export / Import and the automation contract are byte-for-byte what
+  `+006` shipped.
+- The dependency set in `emacs_deps/` is unchanged.
+
+### Upstream since `d7d730f5`
+
+66 upstream commits (2026-11-29 → 2026-12-07).
+
+**Android port and build**
+
+- No change to `java/`, `src/android*`, `src/sfnt*`, `lisp/term/android-win.el`, `cross/`, `exec/`,
+  `m4/ndk-build.m4` or the dependency script.
+- `configure.ac` gained a check for libX11 1.8.14 and the `X_DEFER_TEARDOWN` define, a reworded
+  GTK warning and one more line in the configure summary (*"Does Emacs survive X disconnects?"*).
+  All of it sits inside the X11 / GTK branches, which an Android configure never enters; no option
+  the fork passes moved.
+
+**Core C that also compiles into `libemacs.so`**
+
+- `src/sort.c`: the binary sort no longer subtracts pointers into different arrays — undefined
+  behaviour that was observed with Clang, the compiler the Android build uses (Bug#82322).
+- `src/data.c`: a crash in `bool-vector-union` is fixed.
+- `src/font.c`: `font-has-char-p` is protected against font-spec arguments (Bug#82401).
+- `src/textprop.c`, `src/editfns.c`, `src/insdel.c`: the `INHERIT` argument of
+  `replace-region-contents` is handled correctly.
+- `src/window.c`, `src/xdisp.c`, `src/frame.c`: `delete-window-internal` records the window buffer
+  only for a live window; a wrong `window-side` parameter is fixed (Bug#82356); a follow-up to the
+  window-scroll-functions change.
+- `src/process.c`: *"Restore current buffer on nonlocal exits"* was reverted.
+- `src/alloc.c`: the malloc-alignment check was ported to musl on powerpc and to glibc before 2.26
+  (Bug#82325).
+- `src/keyboard.c`: Kitty Keyboard Protocol escape sequences split across reads are handled (text
+  terminals only).
+
+**Emacs itself** (from `etc/NEWS` and the commit log)
+
+- **Tab line:** new commands `tab-line-switch-to-next-group` (`C-x <UP>`) and
+  `tab-line-switch-to-prev-group` (`C-x <DOWN>`); the status of modified buffers is kept current.
+- **vtable:** new `vtable-mode` and the `:keymap 'none` parameter (Bug#82131).
+- **Minibuffer:** `completion-selected-candidate` was promoted.
+- **Hangul** composition was corrected to conform to Unicode.
+- GTK builds on X can survive a lost X display (not applicable to Android).
+- `file-equal-p` copes better with files that change behind Emacs's back; `insert-directory` uses
+  `--` as the separator; `scroll-preserve-screen-position` is fixed in hscrolled windows on text
+  terminals.
+- **Tramp:** `process-attributes` fixed; timers are suspended while Tramp waits for a regexp.
+- **Gnus / mail:** IMAP search no longer double-quotes query strings; `nnimap-transform-headers`
+  uses a hash table; `message-tokenize-header` trims whitespace.
+- `format-spec`: an edge case with `IGNORE-MISSING` fixed, and it now uses `with-work-buffer`;
+  `customize-push-and-save` defers the save with `after-load-functions`.
+- The obsolete `font-lock-*-face` variables were replaced across some seventy major modes.
+
 ## 白い熊 GNU Emacs 32.0.50+2026-11-29.09-52.gd7d730f5+006 — 2026-11-29
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
