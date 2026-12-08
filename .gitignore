@@ -404,11 +404,8 @@ exec/configure
 exec/*.s.s
 
 ### shiroikuma-emacs fork ###
-# Agent config is committed (CLAUDE.md, .claude/skills/).  Upstream's leading `.*`
-# rule above hides the whole directory, so un-ignore it; only the machine-local
-# settings stay out.
-!/.claude/
-/.claude/settings.local.json
+# CLAUDE.md is ours and tracked; .claude/ (only settings.local.json) stays hidden by
+# upstream's leading `.*` rule — no skills or settings are tracked in the fork.
 # Release signing: the credentials and the key itself never enter git.
 # (Root-anchored: upstream's tracked java/emacs.keystore must stay tracked.)
 /keystore.properties
