@@ -7,7 +7,7 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
-## Unreleased
+## 32.0.50+2026-12-07.17-15.g8f05a4a1+010 — 2026-12-08
 
 ### 白い熊 GNU Emacs
 
@@ -15,7 +15,11 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
   `fork.properties`, raised by one with every build and no longer computed from upstream's
   `Version-code:` slot (`320050010` for `+010`, one above `+009`); `BUILD_NUMBER` starts again at
   `+000` on every new upstream pin. Nothing changes in the app.
-- The fork's changelog is now `CHANGELOG-shiroikuma.md` (it was `CHANGELOG.md`).
+- The fork's changelog is now `CHANGELOG-shiroikuma.md` (it was `CHANGELOG.md`), with one
+  `### 白い熊 GNU Emacs` and one `### Upstream GNU Emacs` part per release.
+- The repository no longer carries agent skills of its own (`.claude/skills/` removed).
+- Same upstream base and same app as `+009`; installs over it as an ordinary update
+  (`versionCode 320050010`).
 
 ### Upstream GNU Emacs since `8f05a4a1`
 
