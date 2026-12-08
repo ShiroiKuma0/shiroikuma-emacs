@@ -3,7 +3,7 @@
 # master for Android, installed as shiroikuma.emacs beside the stock org.gnu.emacs),
 # copy it to
 #   ~/tmp/shiroikuma-emacs_<versionName>_arm64-v8a.apk
-# and bump BUILD_NUMBER in fork.properties.
+# and raise BUILD_NUMBER and FORK_VERSION_CODE in fork.properties.
 #
 # This is NOT a Gradle project: upstream builds the APK with java/Makefile.in
 # (aapt / javac / d8 / jarsigner / apksigner from the SDK build-tools) after
@@ -13,10 +13,10 @@
 # Versioning (global git-versioning skill; upstream's literals are READ, never edited):
 #   versionName = <AC_INIT version>+<base commit date>.<HH-MM>.g<sha8>+<NNN>
 #                 pin = `git merge-base HEAD master`, committer time in UTC
-#   versionCode = <"Version-code:" trailer of java/AndroidManifest.xml.in> + BUILD_NUMBER
+#   versionCode = FORK_VERSION_CODE in fork.properties — a plain number, +1 per build
 #
 # Options:
-#   --no-deliver   build only: no copy to ~/tmp, no BUILD_NUMBER bump (toolchain proof)
+#   --no-deliver   build only: no copy to ~/tmp, no counter / code bump (toolchain proof)
 #   --reconfigure  re-run ./configure even though config.status exists
 #
 # Measured 2026-09-13 on the 24-core build host: one-time deps download ≈ 13 min
@@ -75,24 +75,13 @@ export FORK_KEY_PASS="$(prop keyPassword)"
 
 # --- Version -------------------------------------------------------------------
 BUILD_NUMBER=$(sed -n 's/^BUILD_NUMBER=//p' fork.properties | head -1)
-LAST_BUILT=$(sed -n 's/^LAST_BUILT_VERSION_CODE=//p' fork.properties | head -1)
+VERSION_CODE=$(sed -n 's/^FORK_VERSION_CODE=//p' fork.properties | head -1)
 [ -n "$BUILD_NUMBER" ] || die "fork.properties has no BUILD_NUMBER"
-: "${LAST_BUILT:=0}"
+[ -n "$VERSION_CODE" ] || die "fork.properties has no FORK_VERSION_CODE"
 
 # Upstream's version, from AC_INIT — never hand-edited here.
 VERSION=$(sed -n 's/^AC_INIT(\[GNU Emacs\], \[\([^]]*\)\].*/\1/p' configure.ac)
 [ -n "$VERSION" ] || die "could not read the AC_INIT version from configure.ac"
-
-# Upstream's reserved version-code slot for this version (F-Droid trailer comment);
-# the manifest's android:versionCode="30" is a placeholder upstream never moves.
-BASE_CODE=$(sed -n 's/^Version-code: *\([0-9]*\).*/\1/p' java/AndroidManifest.xml.in | head -1)
-if [ -z "$BASE_CODE" ]; then
-  # admin/admin.el's formula: %02d%02d%02d000 of major.minor.patch.
-  IFS=. read -r vmaj vmin vpat <<<"$VERSION"
-  BASE_CODE=$(printf '%02d%02d%02d000' "${vmaj:-0}" "${vmin:-0}" "${vpat:-0}")
-  yellow "no Version-code: trailer in java/AndroidManifest.xml.in; computed $BASE_CODE from $VERSION"
-fi
-VERSION_CODE=$((BASE_CODE + BUILD_NUMBER))
 
 # The upstream-base pin (global git-versioning skill): merge-base of HEAD and the
 # mirror branch, its committer time in UTC.  Degrades gracefully — a missing master
@@ -105,12 +94,8 @@ if [ ${#base} -eq 8 ]; then
 fi
 VERSION_NAME="${VERSION}${pin}+$(printf '%03d' "$BUILD_NUMBER")"
 
-if [ "$VERSION_CODE" -le "$LAST_BUILT" ]; then
-  die "versionCode $VERSION_CODE would not exceed the last delivered $LAST_BUILT — an installer reads that as a downgrade. Raise BUILD_NUMBER in fork.properties; reset it to 1 only when the Version-code base itself moves."
-fi
-
 cyan "versionName $VERSION_NAME"
-cyan "versionCode $VERSION_CODE  (base $BASE_CODE + BUILD_NUMBER $BUILD_NUMBER)"
+cyan "versionCode $VERSION_CODE"
 
 # --- Third-party dependencies (network, ~150 MB, once) -------------------------
 # Upstream's script downloads its own ndk-build ports of every optional library and
@@ -171,23 +156,19 @@ cyan "built $OUT"
 "$BT/apksigner" verify --print-certs "$OUT" | grep -i 'SHA-256' || true
 
 if [ "$deliver" = no ]; then
-  yellow "--no-deliver: left in $OUT; ~/tmp untouched, BUILD_NUMBER stays $BUILD_NUMBER"
+  yellow "--no-deliver: left in $OUT; ~/tmp untouched, BUILD_NUMBER and FORK_VERSION_CODE unchanged"
   exit 0
 fi
 
 # --- deliver ---------------------------------------------------------------------
 mkdir -p "$HOME/tmp"
 APK="$HOME/tmp/shiroikuma-emacs_${VERSION_NAME}_${ABI}.apk"
-[ ! -e "$APK" ] || die "$APK already exists — never overwrite a build; raise BUILD_NUMBER"
+[ ! -e "$APK" ] || die "$APK already exists — never overwrite a build; raise BUILD_NUMBER and FORK_VERSION_CODE"
 cp -n "$OUT" "$APK"
 
-sed -i "s/^BUILD_NUMBER=.*/BUILD_NUMBER=$((BUILD_NUMBER + 1))/" fork.properties
-if grep -q '^LAST_BUILT_VERSION_CODE=' fork.properties; then
-  sed -i "s/^LAST_BUILT_VERSION_CODE=.*/LAST_BUILT_VERSION_CODE=$VERSION_CODE/" fork.properties
-else
-  printf '\n# Highest versionCode this repo has ever delivered; build-fork.sh refuses to go at or below it.\nLAST_BUILT_VERSION_CODE=%s\n' "$VERSION_CODE" >> fork.properties
-fi
+sed -i -e "s/^BUILD_NUMBER=.*/BUILD_NUMBER=$((BUILD_NUMBER + 1))/" \
+       -e "s/^FORK_VERSION_CODE=.*/FORK_VERSION_CODE=$((VERSION_CODE + 1))/" fork.properties
 
 cyan "$APK"
 cyan "versionCode $VERSION_CODE"
-cyan "BUILD_NUMBER bumped to $((BUILD_NUMBER + 1))"
+cyan "next build: BUILD_NUMBER $((BUILD_NUMBER + 1)), FORK_VERSION_CODE $((VERSION_CODE + 1))"
