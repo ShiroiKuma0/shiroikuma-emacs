@@ -5,6 +5,55 @@ built on top of stock GNU Emacs, one section per fork release, newest first, eac
 upstream commit it is rebased on. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 白い熊 GNU Emacs 32.0.50+2026-12-07.17-15.g8f05a4a1+009 — 2026-12-08
+
+**Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
+commit `8f05a4a1b45` (2026-12-07 17:15 UTC, *"Set non-nil DEDICATED flag in some 'get-\*-window'
+calls"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
+`versionName 32.0.50+2026-12-07.17-15.g8f05a4a1+009`, `versionCode 320050009`, `arm64-v8a`,
+`minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+008` as an ordinary update.
+
+### Fork changes
+
+- **None in the fork layer.** This release is a pure upstream sync: the fork commits were rebased
+  onto `8f05a4a1` without a conflict. The installed-id patch list, the 白い熊 GNU Emacs UI page,
+  Export / Import and the automation contract are byte-for-byte what `+008` shipped.
+- The dependency set in `emacs_deps/` is unchanged.
+
+### Upstream since `4efa8317`
+
+6 upstream commits (all of 2026-12-07).
+
+**Android port and build**
+
+- No change to `java/`, `src/android*`, `src/sfnt*`, `lisp/term/android-win.el`, `configure.ac`,
+  `cross/`, `exec/`, `m4/ndk-build.m4` or the dependency script.
+
+**Core C that also compiles into `libemacs.so`**
+
+- `src/composite.c`, `src/indent.c`, `src/character.c`: column counting on GUI frames is fixed
+  (Bug#82371). A composed sequence is measured with the font whose glyphs actually display it, the
+  number of columns is rounded to the nearest integer instead of truncated, and every glyph with a
+  non-zero pixel width counts as at least one column; `scan_for_column` no longer mis-measures the
+  glyphs at the end position.
+
+**Emacs itself** (from `etc/NEWS` and the commit log)
+
+- **Rectangles:** `rect.el` handles multi-character grapheme clusters — when `move-to-column`
+  overshoots, it steps back to the start of the cluster instead of assuming one column per
+  character (Bug#82371).
+- **Tramp:** new optional connection method `encapsule`, for the system containers provided by
+  Encapsule (`tramp-encapsule-program`, `tramp-enable-encapsule-method`).
+- **Compilation:** `compilation-filter-hook` runs before the errors are parsed, so a hook that
+  deletes text — `ansi-color-compilation-filter` — no longer makes the same lines count twice in
+  the mode-line error counters (Bug#82314).
+- **Dedicated windows:** `dabbrev-expand`, `eldoc-minibuffer-message`, `sql-execute`,
+  `erc-status-sidebar-click` and three `tab-bar` functions now ask for a window regardless of its
+  dedicated status, and so no longer fail when the only window is dedicated (Bug#82386).
+- **RefTeX:** better matched text when following an entry from the table of contents, for the
+  macros of `contract.sty`.
+- `etc/NEWS` received presentational fixes only, besides the Tramp entry.
+
 ## 白い熊 GNU Emacs 32.0.50+2026-12-07.01-48.g4efa8317+008 — 2026-12-07
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
