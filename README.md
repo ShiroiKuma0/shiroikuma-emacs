@@ -10,7 +10,7 @@ A fork of [GNU Emacs](https://github.com/emacs-mirror/emacs) (the mirror of Sava
 
 Installs **side-by-side** with the stock GNU Emacs (app id `shiroikuma.emacs`, next to `org.gnu.emacs`). The whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`32.0.50+2026-12-07.17-15.g8f05a4a1+009`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
+**📥 Latest release: [`32.0.50+2026-12-07.17-15.g8f05a4a1+010`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
 
 </div>
 
@@ -27,7 +27,7 @@ fonts), **tree-sitter** (all the `*-ts-mode`s), **SQLite** (`sqlite-open` and fr
 and later. Native compilation is off (`--with-native-compilation=no`).
 
 The version string tells you exactly which upstream commit is inside:
-`32.0.50+2026-12-07.17-15.g8f05a4a1+009` is `AC_INIT`'s `32.0.50` **+** the UTC committer time and
+`32.0.50+2026-12-07.17-15.g8f05a4a1+010` is `AC_INIT`'s `32.0.50` **+** the UTC committer time and
 the 8-char sha of the `master` commit the fork is rebased on **+** the build counter. Upstream's
 `32.0.50` stands still for the whole development cycle; the pin does not.
 
@@ -143,7 +143,7 @@ git clone --branch custom https://github.com/ShiroiKuma0/shiroikuma-emacs.git
 cd shiroikuma-emacs
 cp keystore.properties_sample keystore.properties   # then fill in storeFile / storePassword / keyAlias / keyPassword
 
-# Signed release APK -> ~/tmp/shiroikuma-emacs_<versionName>_arm64-v8a.apk, then BUILD_NUMBER is bumped
+# Signed release APK -> ~/tmp/shiroikuma-emacs_<versionName>_arm64-v8a.apk, then the counter and code are raised
 ./build-fork.sh
 # Build only: leave the APK in java/, no copy, no bump (toolchain proof, experiments)
 ./build-fork.sh --no-deliver
@@ -152,8 +152,8 @@ cp keystore.properties_sample keystore.properties   # then fill in storeFile / s
 ```
 
 `build-fork.sh` reads `fork.properties` and `keystore.properties`, computes the version
-(`<AC_INIT>+<base date>.<HH-MM>.g<sha8>+<NNN>`, `versionCode` = the manifest's `Version-code:`
-trailer + `BUILD_NUMBER`), fetches the third-party ndk-build ports once into the gitignored
+(`<AC_INIT>+<base date>.<HH-MM>.g<sha8>+<NNN>`, the counter starting again at `+000` on every new
+upstream pin; `versionCode` = `FORK_VERSION_CODE`, a plain number raised by every build), fetches the third-party ndk-build ports once into the gitignored
 `emacs_deps/` (`admin/download-android-deps.sh 64`, ~150 MB) and applies the sqlite3 patch that
 `java/INSTALL` requires, runs `./autogen.sh autoconf`, configures with
 `--with-shared-user-id=com.termux --without-android-debug --with-native-compilation=no` plus
