@@ -14,14 +14,13 @@ against LLM-generated *contributions to Emacs*. Nothing from this repo is ever s
 the `upstream` remote's push URL is `DISABLED` — so it does not govern work on the fork layer.
 Leave `AGENTS.md` as upstream has it.
 
-## Read this first
+## Sync, commit, release
 
-Before any work, read **`.claude/skills/build-apk/SKILL.md`** (canonical build + delivery) and
-**`.claude/skills/upstream-new-version/SKILL.md`** (upstream sync + rebase, with the mandatory
-proceed-gated upstream-changes table). Publishing a release uses the **global** `/publish-version`
-skill — this repo has no local copy.
+Sync, commit and release are the global skills “up”, “c” and “p”, with this repository's sheet
+`~/.claude/skills/up/repos/shiroikuma-emacs.md` (build command, checks after a sync, conflict
+points); the rules are `~/.claude/skills/up/RULES.md`.
 
-## Fork workflow — READ THIS FIRST
+## Fork workflow
 
 ### Git remotes & branches
 
@@ -50,7 +49,7 @@ the whole development cycle, so the literal alone says nothing about how current
 | 白い熊 GNU Emacs UI page | `org.gnu.emacs.shiroikuma.ShiroikumaUiActivity` (plain `Activity`, programmatic views, house look, theme `ShiroikumaStyle`): Export / Import · Emacs options (the three stock rows re-implemented — `EmacsPreferencesActivity.java` / `res/xml/preferences.xml` stay compiled but unreferenced) · Appearance · Reset. Opens from the 白い熊 GNU Emacs UI launcher entry (`EmacsLauncherPreferencesActivity extends ShiroikumaUiActivity`), from Settings › App info › App settings (`APPLICATION_PREFERENCES`), and from a long-press on the Emacs icon (static shortcut) | `java/org/gnu/emacs/shiroikuma/{ShiroikumaUiActivity,ShiroikumaLook,ShiroikumaPrefs}.java`, `java/res/values/shiroikuma_style.xml`, `java/res/drawable/shiroikuma_dialog_bg.xml`, `java/res/xml/shortcuts.xml`, strings in `shiroikuma_strings.xml`; upstream hooks: `EmacsLauncherPreferencesActivity.java` (the `extends`), `EmacsActivity.java` (`ShiroikumaPrefs.applyWindowPrefs (this)` after `setContentView`), `AndroidManifest.xml.in` (the two activities' class/theme, the `android.app.shortcuts` meta-data on `EmacsActivity`) |
 | Export / Import (+ tar backup of ~) | `ExportImportPanel` (the family panel) over the `EmacsBackup` engine: one `shiroikuma-emacs_<yyyy-MM-dd_HH-mm-ss>.zip` written as `.part` and renamed on completion; `manifest.json` first, `settings.json`, `data.home.tar` (DEFLATE `BEST_SPEED`, in-tree `TarWriter`/`TarReader`: ustar + GNU LongLink, `Os.lstat` modes/mtimes, symlinks, sockets skipped, `files/emacs-*.pdmp` excluded). Import while Emacs runs = spool + `pending_import` marker + relaunch of the page with `System.exit(0)` (upstream's own restart trick), restore in the fresh process | `java/org/gnu/emacs/shiroikuma/{ExportImportPanel,EmacsBackup,TarWriter,TarReader,SafDir}.java` |
 | Automation (sister-app contract v2) | **Done (Phase 4a + 4b).** The three rows on the page + `AutomationAuth` (prefs `shiroikuma_automation`); the §1 door `StateExportReceiver` (`shiroikuma.emacs.action.EXPORT_STATE` / `LIST_CATEGORIES` / `CANCEL_EXPORT`, exported, no permission); the §2a door `AutomationProvider` (authority `shiroikuma.emacs.automation`, `describe` / `export` / `import` / `cancel`, caller pinned by `AutomationCallers`); both run in `BackupService` (`dataSync`, unexported); `AutomationJobs` (job ids + cancel flags), `AutomationProgress` (the one §3 sender); manifest `<queries>` for both callers + the three `shiroikuma.automation.*` `<meta-data>` ints (contract 2, format 1, min_format 1) | `java/org/gnu/emacs/shiroikuma/{AutomationAuth,AutomationCallers,AutomationJobs,AutomationProgress,StateExportReceiver,AutomationProvider,BackupService}.java`, `java/AndroidManifest.xml.in` (the `shiroikuma fork: … automation contract v2` block after `EmacsDocumentsProvider`, the `<queries>` before `<application>`), `shiroikuma_strings.xml` (`shiroikuma_backup_channel`, `shiroikuma_auto_notif_*`) |
-| Version tail | `versionName = "<AC_INIT>+<pin>+NNN"`, `versionCode = <Version-code trailer> + N` | `build-fork.sh` → `make FORK_VERSION_NAME= FORK_VERSION_CODE=`; counter in `fork.properties` |
+| Version tail | `versionName = "<AC_INIT>+<pin>+NNN"`, `versionCode = FORK_VERSION_CODE` (a plain number) | `build-fork.sh` → `make FORK_VERSION_NAME= FORK_VERSION_CODE=`; `BUILD_NUMBER` and `FORK_VERSION_CODE` in `fork.properties` |
 | Signing | gitignored `keystore.properties` → `~/.android-keystores/shiroikuma-emacs-termux.jks` (alias `Emacs keystore`, with the space) | `build-fork.sh` exports `FORK_KEYSTORE*`; `java/Makefile.in` `SIGN_EMACS` / `SIGN_EMACS_V2` |
 | Fork links | `https://github.com/ShiroiKuma0/shiroikuma-emacs` (+ `/releases`) | root `README` fork header (prepended above upstream's text), `java/res/values/shiroikuma_strings.xml` header; the app itself shows no repo URL anywhere (upstream has none either) |
 | De-branding | our name + our icon everywhere user-visible; upstream copyright/attribution, code namespaces, log tags, intent actions/extras untouched | `java/AndroidManifest.xml.in` (labels, icons, `android:authorities="shiroikuma.emacs"`), `java/res/values/shiroikuma_strings.xml`, `EmacsDocumentsProvider.java` (root title/summary/icon), `EmacsService.java` (channel name, title, small icon), `README` |
@@ -58,9 +57,9 @@ the whole development cycle, so the literal alone says nothing about how current
 
 Upstream's own literals are **read, never edited**: `AC_INIT([GNU Emacs], [32.0.50] …)` in
 `configure.ac`, the manifest's placeholder `android:versionCode="30"` and its
-`Version-code: 320050000` trailer comment (upstream's reserved F-Droid slot for this version,
-maintained by `admin/admin.el`). `--rename-manifest-package` only rewrites `package=` and
-relative class names — the DocumentsProvider authority and every `"org.gnu.emacs"` runtime
+`Version-code:` trailer comment (upstream's reserved F-Droid slot for this version,
+maintained by `admin/admin.el`; the fork no longer derives its code from it).
+`--rename-manifest-package` only rewrites `package=` and relative class names — the DocumentsProvider authority and every `"org.gnu.emacs"` runtime
 literal in Java are patched by hand (the "Installed-id patch list" row), which is what makes the
 APK installable **beside** the stock Emacs. The three `org.gnu.emacs` strings that remain are
 names, not the package: the `org.gnu.emacs.DISMISSED` intent action (matches the manifest's
@@ -69,24 +68,17 @@ receiver filter), the `org.gnu.emacs.STARTUP_ARGUMENTS` intent extra, and the
 
 ### Versioning & APK naming
 
-- `BUILD_NUMBER` (in `fork.properties`) is our per-build `N`:
-  `versionName = "<AC_INIT>+<YYYY-MM-DD>.<HH-MM>.g<sha8>+<NNN>"` (e.g.
-  `32.0.50+2026-09-13.02-35.gf0430371+001`), `versionCode = 320050000 + N` (plain integer,
-  e.g. `320050001`). Zero-padded to 3 digits **in the name only**.
-- The pin is `git merge-base HEAD master` (the upstream commit our patches sit on — not our HEAD,
-  not `master`'s tip) shortened to 8 chars, plus that commit's committer date **and time, in UTC**.
-  It moves only on a sync.
-- **`versionCode` base is the `Version-code:` trailer, not `30 × 10000`.** The manifest's
-  `versionCode="30"` is a placeholder upstream deliberately never increments (to allow downgrades),
-  and `320050000 × 10000` overflows `int`. `Version-code + N` is what upstream itself reserves for
-  F-Droid and it sits above every stock build of this version.
-- **`BUILD_NUMBER` runs MONOTONICALLY. Reset it to `1` ONLY when the `Version-code:` base itself
-  moves** (i.e. upstream bumps `AC_INIT` — once per major version) — never merely because a sync
-  moved the `.g<sha>` pin. An installer compares `versionCode` and nothing else; resetting `N` on a
-  sync would send it *backwards*. `build-fork.sh` records `LAST_BUILT_VERSION_CODE` in
-  `fork.properties` and **refuses to build** a code that does not exceed it.
-- APK: `shiroikuma-emacs_<versionName>_arm64-v8a.apk`, copied to `~/tmp/` (never overwritten —
-  raise `BUILD_NUMBER` instead). Upstream's own output stays in `java/` as
+- `fork.properties` holds both numbers of the NEXT build: `BUILD_NUMBER` (the `+NNN` of the
+  name, zero-padded to 3 digits, starting again at `+000` on every new pin) and
+  `FORK_VERSION_CODE` (the versionCode, a plain number, +1 per build, never reset).
+  `build-fork.sh` raises both after a delivered build.
+- `versionName = "<AC_INIT>+<yyyy-MM-dd>.<HH-MM>.g<sha8>+<NNN>"`. The pin is
+  `git merge-base HEAD master` (the upstream commit our patches sit on — not our HEAD, not
+  `master`'s tip) shortened to 8 chars, plus that commit's committer date and time in UTC.
+- The manifest's `versionCode="30"` is a placeholder upstream never increments; the fork's
+  code replaces it at packaging time.
+- APK: `shiroikuma-emacs_<versionName>_arm64-v8a.apk`, copied to `~/tmp/` (never
+  overwritten). Upstream's own output stays in `java/` as
   `emacs-<ver>-29-arm64-v8a.apk` (the `29` is `ANDROID_MIN_SDK`, taken from the compiler name
   `aarch64-linux-android29-clang`). The versionName contains no `_` and no `~` (Debian and
   `git check-ref-format` bans, see the `git-versioning` skill).
@@ -94,7 +86,7 @@ receiver filter), the `org.gnu.emacs.STARTUP_ARGUMENTS` intent extra, and the
 ### Build commands
 
 ```bash
-# Our build: signed release APK → ~/tmp + bump BUILD_NUMBER (use this; ~20 min cold → background)
+# Our build: signed release APK → ~/tmp + raise the counter and code (~20 min cold → background)
 ./build-fork.sh
 # Build only: leave the APK in java/, no copy, no bump (toolchain proof / experiments)
 ./build-fork.sh --no-deliver
@@ -106,7 +98,7 @@ receiver filter), the `org.gnu.emacs.STARTUP_ARGUMENTS` intent extra, and the
 version; fetch the third-party ndk-build ports once into gitignored `emacs_deps/`
 (`admin/download-android-deps.sh 64`, ~150 MB, network); `./autogen.sh autoconf`; `./configure`
 (only when `config.status` is missing or `--reconfigure`); `make all -j$(nproc)` with the
-`FORK_*` variables; copy + bump. **Never run bare `./autogen.sh`** — without the `autoconf`
+`FORK_*` variables; copy + raise. **Never run bare `./autogen.sh`** — without the `autoconf`
 argument it also installs upstream's `commit-msg` / `pre-commit` hooks into `.git/hooks`, which
 would police our fork commits with GNU's ChangeLog rules.
 
@@ -137,7 +129,7 @@ would police our fork commits with GNU's ChangeLog rules.
 | C side of the port (JNI, GUI, VFS, fonts) | `src/android*.c`, `src/android*.h`, `src/sfnt*.c` (the in-tree TrueType renderer), `src/android-emacs.c` (the `emacs` wrapper binary) |
 | Android terminal in Lisp | `lisp/term/android-win.el` |
 | Cross build + ndk-build emulation | `cross/`, `m4/ndk-build.m4`, `exec/` (the `exec1`/`loader` helpers that run binaries on Android 10+) |
-| Our layer | `java/Makefile.in` fork block, `build-fork.sh`, `fork.properties`, `CLAUDE.md`, `.claude/skills/`, `java/org/gnu/emacs/shiroikuma/` (the UI page, Export/Import, the tar engine, automation), `java/res/values/shiroikuma_*.xml`, `java/res/xml/shortcuts.xml` |
+| Our layer | `java/Makefile.in` fork block, `build-fork.sh`, `fork.properties`, `CLAUDE.md`, `CHANGELOG-shiroikuma.md`, `java/org/gnu/emacs/shiroikuma/` (the UI page, Export/Import, the tar engine, automation), `java/res/values/shiroikuma_*.xml`, `java/res/xml/shortcuts.xml` |
 | Version literals (read only) | `configure.ac` `AC_INIT`, `java/AndroidManifest.xml.in` `Version-code:` trailer |
 
 On the phone, `HOME` is `/data/data/shiroikuma.emacs/files` (the C side derives it from
@@ -216,40 +208,10 @@ no AndroidX — SAF via `DocumentsContract` + `startActivityForResult`, dialogs 
   termux-gui, this app): `~/.android-keystores/shiroikuma-emacs-termux.jks`. Upstream's tracked
   `java/emacs.keystore` stays as upstream has it but is **no longer what signs** — `keystore.properties`
   is. Changing the key later means uninstall + restore for everything on that UID.
-- **Never commit/push unprompted.** Build, deliver, and stop; 白い熊 tests. Commit + push only on
-  their explicit **"Push"** = commit + `git push --force-with-lease origin custom` (rebased history;
-  `master` fast-forwards with a plain push).
 - `keystore.properties`, `*.jks`, `emacs_deps/`, `.scratch/` and `.claude/settings.local.json` are
-  gitignored — never commit them. `CLAUDE.md` and `.claude/skills/` **are** tracked (upstream's `.*`
-  ignore rule is overridden for `.claude/`).
+  gitignored — never commit them. `CLAUDE.md` is tracked; nothing under `.claude/` is.
 - **Always run `adb`, `scp` and `git status`/`git diff` with `dangerouslyDisableSandbox: true`**
   (the sandbox blocks adb's server socket and invents phantom untracked dot-files at the repo root).
-- **After ANY functional change, build and deliver automatically** — the global `/after-build`
-  standing authorization; never wait for "build it". Every build bumps `BUILD_NUMBER`; never
-  overwrite or delete an older APK, in `~/tmp/` or on the phone. Always `run_in_background`, poll,
-  never abandon it: measured 2026-09-13 on this 24-core host — one-time deps download ≈ 13 min
-  (SourceForge is slow), configure ≈ 2 min, full make ≈ 6 min, warm no-op rebuild ≈ 35 s.
-- On new upstream commits, run the **`upstream-new-version`** skill — it presents the
-  proceed-gated Android-relevant change table **before** any rebasing, then ff-merges `master`,
-  rebases `custom`, keeps `BUILD_NUMBER` running, and builds the next `+NNN`.
-- **Rebase grep guard** (after every sync, before building): every site that must follow the
-  installed id rather than the namespace —
-  `grep -n '"org\.gnu\.emacs\|getShortClassName\|getIdentifier' java/org/gnu/emacs/*.java` and
-  `git diff master..custom --stat` to confirm the fork layer is exactly what we expect.
+- **Rebase grep guard** and the other checks after a sync: heading 9 of the sheet.
 - The stale `~/git/emacs` is a **reference clone**, never this repo. `etc/NEWS` is upstream's
-  changelog and is never edited; ours is the root `CHANGELOG.md`.
-
-### CHANGELOG.md is unified — our sections on top
-
-Upstream ships no `CHANGELOG.md` (its history is `etc/NEWS`, left untouched), so the root
-`CHANGELOG.md` is ours: one section per fork release, newest first,
-`## 白い熊 GNU Emacs <tag> — <YYYY-MM-DD>`, each carrying (a) our changes since the previous release
-and (b) an **"Upstream since <previous base sha>"** subsection distilled from the proceed-gate table
-of the `upstream-new-version` runs in between. That is the merged changelog `/publish-version`
-publishes with each release; the same text goes in the GitHub release notes.
-
-## Commit convention — no Claude attribution
-
-Do **not** add any `Co-Authored-By: Claude …` trailer, nor a "🤖 Generated with Claude Code" /
-Anthropic-attribution line, to commit messages or PR bodies in this repo. End the message at the last
-line of the body. This overrides the harness default. (Global rule: `~/.claude/CLAUDE.md`.)
+  changelog and is never edited; ours is the root `CHANGELOG-shiroikuma.md`.
