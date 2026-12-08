@@ -2,10 +2,26 @@
 
 This file carries the history of the **白い熊 GNU Emacs** fork (`shiroikuma-emacs`) — everything
 built on top of stock GNU Emacs, one section per fork release, newest first, each naming the
-upstream commit it is rebased on. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
+upstream commit it is rebased on: `### 白い熊 GNU Emacs` for our changes, `### Upstream GNU
+Emacs <range>` for what upstream newly brings. Between releases the top section is
+`## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
-## 白い熊 GNU Emacs 32.0.50+2026-12-07.17-15.g8f05a4a1+009 — 2026-12-08
+## Unreleased
+
+### 白い熊 GNU Emacs
+
+- The versioning follows the global fork rules: `versionCode` is a plain `FORK_VERSION_CODE` in
+  `fork.properties`, raised by one with every build and no longer computed from upstream's
+  `Version-code:` slot (`320050010` for `+010`, one above `+009`); `BUILD_NUMBER` starts again at
+  `+000` on every new upstream pin. Nothing changes in the app.
+- The fork's changelog is now `CHANGELOG-shiroikuma.md` (it was `CHANGELOG.md`).
+
+### Upstream GNU Emacs since `8f05a4a1`
+
+- No new upstream commits; the base is still `8f05a4a1`.
+
+## 32.0.50+2026-12-07.17-15.g8f05a4a1+009 — 2026-12-08
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
 commit `8f05a4a1b45` (2026-12-07 17:15 UTC, *"Set non-nil DEDICATED flag in some 'get-\*-window'
@@ -13,14 +29,14 @@ calls"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
 `versionName 32.0.50+2026-12-07.17-15.g8f05a4a1+009`, `versionCode 320050009`, `arm64-v8a`,
 `minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+008` as an ordinary update.
 
-### Fork changes
+### 白い熊 GNU Emacs
 
 - **None in the fork layer.** This release is a pure upstream sync: the fork commits were rebased
   onto `8f05a4a1` without a conflict. The installed-id patch list, the 白い熊 GNU Emacs UI page,
   Export / Import and the automation contract are byte-for-byte what `+008` shipped.
 - The dependency set in `emacs_deps/` is unchanged.
 
-### Upstream since `4efa8317`
+### Upstream GNU Emacs `4efa8317`..`8f05a4a1`
 
 6 upstream commits (all of 2026-12-07).
 
@@ -54,7 +70,7 @@ calls"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
   macros of `contract.sty`.
 - `etc/NEWS` received presentational fixes only, besides the Tramp entry.
 
-## 白い熊 GNU Emacs 32.0.50+2026-12-07.01-48.g4efa8317+008 — 2026-12-07
+## 32.0.50+2026-12-07.01-48.g4efa8317+008 — 2026-12-07
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
 commit `4efa8317a25` (2026-12-07 01:48 UTC, a merge of Savannah's `master`), `AC_INIT` version
@@ -62,7 +78,7 @@ commit `4efa8317a25` (2026-12-07 01:48 UTC, a merge of Savannah's `master`), `AC
 `versionName 32.0.50+2026-12-07.01-48.g4efa8317+008`, `versionCode 320050008`, `arm64-v8a`,
 `minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+006` as an ordinary update.
 
-### Fork changes
+### 白い熊 GNU Emacs
 
 - **None in the fork layer.** This release is a pure upstream sync, made in two steps: the six fork
   commits were rebased onto `2bdf5612` (2026-12-02, built as `+007`, which was tested but not
@@ -71,7 +87,7 @@ commit `4efa8317a25` (2026-12-07 01:48 UTC, a merge of Savannah's `master`), `AC
   `+006` shipped.
 - The dependency set in `emacs_deps/` is unchanged.
 
-### Upstream since `d7d730f5`
+### Upstream GNU Emacs `d7d730f5`..`4efa8317`
 
 66 upstream commits (2026-11-29 → 2026-12-07).
 
@@ -119,7 +135,7 @@ commit `4efa8317a25` (2026-12-07 01:48 UTC, a merge of Savannah's `master`), `AC
   `customize-push-and-save` defers the save with `after-load-functions`.
 - The obsolete `font-lock-*-face` variables were replaced across some seventy major modes.
 
-## 白い熊 GNU Emacs 32.0.50+2026-11-29.09-52.gd7d730f5+006 — 2026-11-29
+## 32.0.50+2026-11-29.09-52.gd7d730f5+006 — 2026-11-29
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
 commit `d7d730f5aa7` (2026-11-29 09:52 UTC, *"'makefile-mode': show buffer when warning at save
@@ -127,7 +143,7 @@ time"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
 `versionName 32.0.50+2026-11-29.09-52.gd7d730f5+006`, `versionCode 320050006`, `arm64-v8a`,
 `minSdk 29` (Android 10+), `targetSdk 37`. Installs over `+005` as an ordinary update.
 
-### Fork changes
+### 白い熊 GNU Emacs
 
 - **None in the fork layer.** This release is a pure upstream sync: the four fork commits were
   rebased onto the new base without a conflict, and the installed-id patch list, the 白い熊 GNU
@@ -135,7 +151,7 @@ time"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
 - The build ran with a fresh `./configure` (upstream reworked `configure.ac`); the dependency set
   in `emacs_deps/` is unchanged.
 
-### Upstream since `f0430371`
+### Upstream GNU Emacs `f0430371`..`d7d730f5`
 
 772 upstream commits (2026-09-13 → 2026-11-29).
 
@@ -181,7 +197,7 @@ time"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050000`.
   asynchronous calls; more accurate Common Lisp parsing in Lisp mode; Speedbar keybinding and
   option clean-ups; `byte-compile-file` ignores `.dir-locals.el`.
 
-## 白い熊 GNU Emacs 32.0.50+2026-09-13.02-35.gf0430371+005 — 2026-09-13
+## 32.0.50+2026-09-13.02-35.gf0430371+005 — 2026-09-13
 
 **Upstream base:** [emacs-mirror/emacs](https://github.com/emacs-mirror/emacs) branch `master`,
 commit `f0430371c8d5b1e172670cdbc59f4d298be64a29` (2026-09-13 02:35 UTC, *"elec-pair.el: fix typo
@@ -190,7 +206,9 @@ in comment"*), `AC_INIT` version `32.0.50`, F-Droid `Version-code:` slot `320050
 `minSdk 29` (Android 10+), `targetSdk 37`. First fork release — this section lists everything
 built on top of stock.
 
-### Major features
+### 白い熊 GNU Emacs
+
+#### Major features
 
 - **GNU Emacs `master` for Android with the full dependency set**, configured the way the
   SourceForge `termux/` packages are: `--with-gnutls`, `--with-harfbuzz`, `--with-tree-sitter`,
@@ -224,7 +242,7 @@ built on top of stock.
   manifest's placeholder `android:versionCode="30"` are read, never edited, so a rebase never
   conflicts.
 
-### UI & theming
+#### UI & theming
 
 - **Black/yellow traced launcher icon**: the gnu-E swirl inside a disc outline as `#FFFF00` line
   art on black (`design/shiroikuma-emacs-icon.svg`); the options entry adds a wrench
@@ -275,7 +293,7 @@ built on top of stock.
   relaunch marker and its item list), `shiroikuma_automation` (device-local: `automation_enabled`,
   `automation_require_token`, a lazily generated 48-hex `automation_token`). All writes `commit()`.
 
-### Backup & automation
+#### Backup & automation
 
 - **Export / Import panel** (`ExportImportPanel`, the family panel): a settable export directory
   (SAF tree picker, persisted grant), category checkboxes with *Select all*, pill buttons
@@ -341,7 +359,7 @@ built on top of stock.
   1`, `shiroikuma.automation.min_format = 1` as `<meta-data>` (readable by 応用管理 without
   waking the app).
 
-### Identity & packaging
+#### Identity & packaging
 
 - **`java/Makefile.in` fork block** (`# --- shiroikuma fork ---`): `FORK_APPLICATION_ID`
   (default `shiroikuma.emacs`; passed as aapt `--rename-manifest-package` to the two packaging
@@ -377,7 +395,7 @@ built on top of stock.
   `fork.properties.bak`, `.claude/settings.local.json`, `java/org/gnu/emacs/shiroikuma/*.class`;
   `.claude/` un-ignored from upstream's leading `.*` rule so the agent docs are tracked.
 
-### Build pipeline
+#### Build pipeline
 
 - **`build-fork.sh`** — the one reproducible entry point: JDK 11 (`/usr/lib/jvm/zulu11`, because
   `configure.ac` compiles Java with `--release 7`), SDK build-tools `37.0.0`,
@@ -403,3 +421,8 @@ built on top of stock.
   in the file.
 - Measured on the 24-core build host: one-time deps download ≈ 13 min, `./configure` ≈ 2 min, the
   full `make` ≈ 6 min, warm no-op rebuild ≈ 35 s.
+
+### Upstream GNU Emacs `master` up to `f0430371`
+
+- The first fork release; upstream's own history up to this base is `etc/NEWS` and the
+  `ChangeLog.*` files.
