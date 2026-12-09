@@ -10,7 +10,7 @@ A fork of [GNU Emacs](https://github.com/emacs-mirror/emacs) (the mirror of Sava
 
 Installs **side-by-side** with the stock GNU Emacs (app id `shiroikuma.emacs`, next to `org.gnu.emacs`). The whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`32.0.50+2026-12-07.17-15.g8f05a4a1+010`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
+**📥 Latest release: [`32.0.50+2026-12-09.03-54.g3e3f6544+000`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
 
 </div>
 
@@ -27,7 +27,7 @@ fonts), **tree-sitter** (all the `*-ts-mode`s), **SQLite** (`sqlite-open` and fr
 and later. Native compilation is off (`--with-native-compilation=no`).
 
 The version string tells you exactly which upstream commit is inside:
-`32.0.50+2026-12-07.17-15.g8f05a4a1+010` is `AC_INIT`'s `32.0.50` **+** the UTC committer time and
+`32.0.50+2026-12-09.03-54.g3e3f6544+000` is `AC_INIT`'s `32.0.50` **+** the UTC committer time and
 the 8-char sha of the `master` commit the fork is rebased on **+** the build counter. Upstream's
 `32.0.50` stands still for the whole development cycle; the pin does not.
 

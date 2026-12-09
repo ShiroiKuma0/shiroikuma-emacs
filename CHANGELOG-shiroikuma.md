@@ -7,6 +7,29 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-09.03-54.g3e3f6544+000 — 2026-12-09
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `3e3f6544` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050011`, so it
+  installs over `+010` as an ordinary update.
+
+### Upstream GNU Emacs `8f05a4a1`..`3e3f6544`
+
+Eight commits (2026-12-08 – 2026-12-09), none on the Android port (`java/`, `src/android*`,
+`src/sfnt*`, `cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Fix: `visual-wrap-prefix-mode` no longer hangs in a narrowed buffer.
+- Changed behaviour: `length<`, `length=` and `length>` now have well-defined behaviour on dotted
+  and cyclic lists — a dotted list has as many elements as conses, a cyclic list is infinitely
+  long; formerly they were inconsistent and sometimes signalled errors (bug#82363).
+- Feature: the macro `with-delayed-message` supports temporary messages and can restore the
+  previous message after its body finishes.
+- Internal: `nthcdr` bignum simplification.
+- Fix: missing and wrong Edebug specifications (`with-delayed-message`, `rx-let-eval` and a few
+  others in `subr.el`, `dired.el`, `faces.el`).
+
 ## 32.0.50+2026-12-07.17-15.g8f05a4a1+010 — 2026-12-08
 
 ### 白い熊 GNU Emacs
