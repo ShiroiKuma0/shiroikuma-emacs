@@ -7,6 +7,23 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## Unreleased
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `6c051a17` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050015`, so it
+  installs over the `+000` of `f7f37d02` as an ordinary update.
+
+### Upstream GNU Emacs `f7f37d02`..`6c051a17`
+
+One commit (2026-12-10), none on the Android port (`java/`, `src/android*`, `src/sfnt*`,
+`cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Feature: in `context-menu-mode`, typing “`” on read-only text (Help, Info, Dired …) opens
+  the context menu (`context-menu-open`) — a way to it without `mouse-3`; a mode's own “`”
+  binding still wins (`lisp/mouse.el`, `etc/NEWS`, the Emacs manual's “Menu Mouse Clicks”).
+
 ## 32.0.50+2026-12-10.12-53.gf7f37d02+000 — 2026-12-10
 
 ### 白い熊 GNU Emacs
