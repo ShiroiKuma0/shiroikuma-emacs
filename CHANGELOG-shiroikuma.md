@@ -7,6 +7,26 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## Unreleased
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `f7f37d02` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050014`, so it
+  installs over the `+000` of `3c357f03` as an ordinary update.
+
+### Upstream GNU Emacs `3c357f03`..`f7f37d02`
+
+Four commits (2026-12-10), none on the Android port (`java/`, `src/android*`, `src/sfnt*`,
+`cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Fix: paragraph filling (`M-q`) breaks lines of wide characters — Japanese and other
+  full-width text — in the right places again (`lisp/textmodes/fill.el`).
+- Feature: the directory prompt of `C-x v d` has a future history — `M-n` offers useful
+  defaults (`lisp/vc/vc-dir.el`).
+- Internal: new tests for `fill-region-as-paragraph-default`.
+- Internal: the Lisp manual documents text properties more clearly (`doc/lispref/text.texi`).
+
 ## 32.0.50+2026-12-10.11-20.g3c357f03+000 — 2026-12-10
 
 ### 白い熊 GNU Emacs
