@@ -7,7 +7,7 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
-## Unreleased
+## 32.0.50+2026-12-10.12-53.gf7f37d02+000 — 2026-12-10
 
 ### 白い熊 GNU Emacs
 
