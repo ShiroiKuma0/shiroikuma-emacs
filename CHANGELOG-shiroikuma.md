@@ -7,6 +7,35 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## Unreleased
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `c57135d6` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050012`, so it
+  installs over the `+000` of `3e3f6544` as an ordinary update.
+
+### Upstream GNU Emacs `3e3f6544`..`c57135d6`
+
+Eleven commits (2026-12-09 – 2026-12-10), none on the Android port (`java/`, `src/android*`,
+`src/sfnt*`, `cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Fix: `src/eval.c` no longer uses `nullptr` in the delayed-message code, which upstream names a
+  fix of the Android build.
+- Fix: the message saved by `with-delayed-message` is held in a Lisp object on the stack, so it
+  can no longer be garbage-collected prematurely.
+- Feature: new option `sgml-omit-optional-close-tags` — when it is non-nil, `sgml-close-tag`
+  does not insert optional end tags such as `</p>` (bug#82343).
+- Changed behaviour: the return value of `sgml-close-tag` now indicates whether it closed an
+  element (bug#82343).
+- Changed behaviour: `sgml-unclosed-tags` and `sgml-empty-tags` now include all the HTML5
+  elements (bug#82343).
+- Fix: RefTeX's `reftex-all-document-files` lists a file once even when it is `\input`'ed
+  several times (bug#82419).
+- Internal: documentation, comments and typos (`dired-sort-by-name-regexp`,
+  `byte-run--set-function-type`, `markdown-ts--fill-list-item`, two notes on why
+  `with-delayed-message` does not use normal timers).
+
 ## 32.0.50+2026-12-09.03-54.g3e3f6544+000 — 2026-12-09
 
 ### 白い熊 GNU Emacs
