@@ -7,6 +7,24 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## Unreleased
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `3c357f03` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050013`, so it
+  installs over the `+000` of `c57135d6` as an ordinary update.
+
+### Upstream GNU Emacs `c57135d6`..`3c357f03`
+
+One commit (2026-12-10), none on the Android port (`java/`, `src/android*`, `src/sfnt*`,
+`cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Fix: with `goto-address-mode` on, activating a URL that embeds a mail address (such as
+  `https://example.org/list/foo.bar@example.com/`) now opens the URL from anywhere inside it,
+  instead of composing a mail to the embedded address (bug#82388).
+- Internal: new tests `test/lisp/net/goto-addr-tests.el` for that fix.
+
 ## 32.0.50+2026-12-10.10-33.gc57135d6+000 — 2026-12-10
 
 ### 白い熊 GNU Emacs
