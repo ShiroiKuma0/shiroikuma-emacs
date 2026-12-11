@@ -7,6 +7,24 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-10.21-14.gded982d4+000 — 2026-12-11
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `ded982d4` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050016`, so it
+  installs over the `+000` of `6c051a17` as an ordinary update.
+
+### Upstream GNU Emacs `6c051a17`..`ded982d4`
+
+Two commits (2026-12-10), none on the Android port (`java/`, `src/android*`, `src/sfnt*`,
+`cross/`, `exec/`, `configure.ac`); `AC_INIT` stays `32.0.50`.
+
+- Fix: `C-u C-x =` (describe the character at point) no longer trips over text properties
+  whose names are not symbols (`lisp/descr-text.el`).
+- Internal: a redundant reallocation dropped from the text-terminal menu code
+  (`tty_menu_make_room`, `src/term.c`); nothing visible changes.
+
 ## 32.0.50+2026-12-10.14-34.g6c051a17+000 — 2026-12-10
 
 ### 白い熊 GNU Emacs
