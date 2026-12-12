@@ -7,6 +7,28 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-12.11-39.g4d725fa2+000 — 2026-12-12
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `4d725fa2` without a conflict.
+- The build counter starts again at `+000` on the new pin; `versionCode 320050017`, so it
+  installs over the `+000` of `ded982d4` as an ordinary update.
+
+### Upstream GNU Emacs `ded982d4`..`4d725fa2`
+
+24 commits (2026-11-18 – 2026-12-12), mostly merges from `emacs-31` (the 31.2 release
+bookkeeping); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Fix: `vhdl-mode` asks before `load-file` on untrusted content.
+- Fix: `gnutls-bye` no longer errors on non-TLS processes.
+- Fix: EasyPG works under the Turkish language environment.
+- Fix: `define-minor-mode` tolerates an invalid `fill-column`.
+- Fix: `plist-get` `gv-expander` / `gv-ref` return the right value.
+- Fix: `Man-default-man-entry` handles empty strings.
+- Fix: FreeBSD 15 AF_UNIX socket overflow (FreeBSD only).
+- Internal: typo and documentation fixes; Emacs 31.2 version bump and `ldefs-boot.el`.
+
 ## 32.0.50+2026-12-10.21-14.gded982d4+000 — 2026-12-11
 
 ### 白い熊 GNU Emacs
