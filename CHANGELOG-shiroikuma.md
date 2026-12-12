@@ -7,6 +7,21 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-12.11-56.g6d24c793+000 — 2026-12-12
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `6d24c793` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-12.11-56.g6d24c793+000`);
+  `versionCode 320050018`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `4d725fa2`..`6d24c793`
+
+One commit (2026-12-12); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Performance: Tramp sends its shell setup commands in batches (`tramp-send-commands-batch`), so
+  opening a remote connection needs fewer round trips (Bug#56342).
+
 ## 32.0.50+2026-12-12.11-39.g4d725fa2+000 — 2026-12-12
 
 ### 白い熊 GNU Emacs
