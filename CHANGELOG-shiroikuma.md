@@ -7,6 +7,27 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-13.06-44.gab5082fa+000 — 2026-12-13
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `ab5082fa` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-13.06-44.gab5082fa+000`);
+  `versionCode 320050019`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `6d24c793`..`ab5082fa`
+
+11 commits (2026-12-08 – 2026-12-13); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Fix: the text-property search functions guard against an invalid LIMIT (`src/textprop.c`).
+- Performance: `flex` completion is faster when many candidates do not match (bug#82333).
+- Feature: Eglot 1.27 — stale diagnostics of visited files are dropped (bug#82290), and packages
+  can supply their own code-action kinds (bug#82316); Jsonrpc 1.0.31, refactor.el 0.1.2.
+- UI: the diff, ediff and smerge faces get adjusted brightness on a dark background.
+- Fix: Flymake's “fancy” inline diagnostics are aligned correctly (bug#82232).
+- Fix: `c-or-c++-mode` recognises `namespace` followed by a newline and `{` as C++.
+- Internal: `configure` treats MidnightBSD as FreeBSD (no effect on Android).
+
 ## 32.0.50+2026-12-12.11-56.g6d24c793+000 — 2026-12-12
 
 ### 白い熊 GNU Emacs
