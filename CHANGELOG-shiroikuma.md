@@ -7,6 +7,28 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-14.10-23.gd93b7f6b+000 — 2026-12-14
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `d93b7f6b` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-14.10-23.gd93b7f6b+000`);
+  `versionCode 320050020`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `ab5082fa`..`d93b7f6b`
+
+16 commits (2026-12-13 – 2026-12-14); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Fix: no more crashes in `transpose-regions` and `replace-region-contents` (`src/editfns.c`).
+- Fix: no more crash in `bidi_find_paragraph_start` on narrowed buffers (bug#82357).
+- Changed behaviour: `tty-defined-color-alist` is obsolete — every terminal has its own colour
+  list (`tty-color-alist` takes a frame); top-level `tty-color-define` calls in an init file
+  belong in `tty-setup-hook`. Text terminals only (`emacs -nw`).
+- Performance: Tramp sends its shell commands in batches, with fewer round trips.
+- UI: `remove-hook` offers its candidates in the hook's own order (bug#82434).
+- Fix: `ange-ftp-delete-file` no longer signals an error for a missing file.
+- Internal: the `string-empty-p` docstring change is reverted; typo fixes and reformats.
+
 ## 32.0.50+2026-12-13.06-44.gab5082fa+000 — 2026-12-13
 
 ### 白い熊 GNU Emacs
