@@ -7,6 +7,32 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-19.07-23.g9d8dbdfd+000 — 2026-12-19
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `9d8dbdfd` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-19.07-23.g9d8dbdfd+000`);
+  `versionCode 320050021`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `d93b7f6b`..`9d8dbdfd`
+
+18 commits (2026-12-15 – 2026-12-19); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Changed behaviour: the `\=` regexp operator now has a defined meaning for strings — it matches
+  an empty string at the beginning of the search, e.g. at the START position of `string-match`
+  (`etc/NEWS`).
+- Performance: `keep-lines` is faster when lines have many matches.
+- Performance: `c-indent-region` is refactored and optimised (CC Mode).
+- Fix: `project-any-command` always applies `project-current-directory-override`, following the
+  approach of `project-switch-project`.
+- Fix: SHR handles invalid uses of `<li>` properly.
+- Fix: `vtable-update-object` preserves the column when updating the current line.
+- Fix: `use-package-core.el` installs a workaround for bug#82447.
+- Internal: CC Mode modernises unquoted `font-lock-*-face` and fixes whitespace; `cond-star.el`
+  version 1.1 (bug#82471); minor Tramp changes; the manual's `addr2line` advice in the Trouble
+  section; doc and comment fixes.
+
 ## 32.0.50+2026-12-14.10-23.gd93b7f6b+000 — 2026-12-14
 
 ### 白い熊 GNU Emacs
