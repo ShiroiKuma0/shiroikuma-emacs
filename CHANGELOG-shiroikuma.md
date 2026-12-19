@@ -7,6 +7,29 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-19.16-44.ge7b94a5a+000 — 2026-12-19
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `e7b94a5a` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-19.16-44.ge7b94a5a+000`);
+  `versionCode 320050022`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `9d8dbdfd`..`e7b94a5a`
+
+14 commits (2026-12-18 – 2026-12-19, two merges from `emacs-31`); none on the Android port;
+`AC_INIT` stays `32.0.50`.
+
+- Fix: `set-auto-mode` can no longer loop forever on a matching-alist entry, so opening certain
+  files no longer hangs Emacs.
+- Fix / Performance: syntax-propertize no longer runs during a tree-sitter query.
+- Fix: `markdown-ts-mode` fills list-item paragraphs apart (bug#82470), with new fill-region tests.
+- Fix: Tramp handles plink options correctly with multi-hop.
+- Fix: the `rust` regexp of `compilation-mode` allows leading spaces.
+- Fix: cursor positioning in the Dunnet game.
+- Internal: `grep.el` supports MSYS2 find/grep (the command builder is reworked); PGTK no longer
+  delays mouse hover; a compilation warning in `transpose-regions`; comment fixes.
+
 ## 32.0.50+2026-12-19.07-23.g9d8dbdfd+000 — 2026-12-19
 
 ### 白い熊 GNU Emacs
