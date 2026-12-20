@@ -7,6 +7,21 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-20.12-47.g748486d7+000 — 2026-12-20
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `748486d7` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-20.12-47.g748486d7+000`);
+  `versionCode 320050024`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `067ae759`..`748486d7`
+
+1 commit (2026-12-20); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Fix: subprocess handling on MS-Windows is thread-safe (Bug#82462) — Windows only; on Android
+  two internal lock helpers in `src/thread.c` merely become `extern`.
+
 ## 32.0.50+2026-12-19.23-15.g067ae759+000 — 2026-12-20
 
 ### 白い熊 GNU Emacs
