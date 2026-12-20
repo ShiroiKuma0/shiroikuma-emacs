@@ -7,6 +7,23 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-19.23-15.g067ae759+000 — 2026-12-20
+
+### 白い熊 GNU Emacs
+
+- None in the fork layer: the fork commits were rebased onto `067ae759` without a conflict.
+- The build counter starts again at `+000` on the new pin (`32.0.50+2026-12-19.23-15.g067ae759+000`);
+  `versionCode 320050023`, so it installs over the previous build as an ordinary update.
+
+### Upstream GNU Emacs `e7b94a5a`..`067ae759`
+
+4 commits (2026-12-19); none on the Android port; `AC_INIT` stays `32.0.50`.
+
+- Fix: EditorConfig glob patterns are translated to regexps anew — character sets (`[…]`) and a
+  `\` before `*` and `?` are now handled correctly, so section names using them match the right
+  files.
+- Internal: new tests, `test/lisp/editorconfig-fnmatch-tests.el` (not shipped in the app).
+
 ## 32.0.50+2026-12-19.16-44.ge7b94a5a+000 — 2026-12-19
 
 ### 白い熊 GNU Emacs
