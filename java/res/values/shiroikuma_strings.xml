@@ -56,7 +56,7 @@ along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>. -->
   <string name="shiroikuma_eim_title">Export / Import</string>
   <string name="shiroikuma_eim_desc">Tick what to carry, then export it as a single .zip — or import one and restore just those parts.</string>
   <string name="shiroikuma_eim_dir">Export directory</string>
-  <string name="shiroikuma_eim_dir_unset">Not set — tap to choose a folder</string>
+  <string name="shiroikuma_eim_dir_unset">Not set — tap to choose a directory</string>
   <string name="shiroikuma_eim_dir_regrant">Access lost with the install — tap to choose it again</string>
   <string name="shiroikuma_eim_last_title">Last export</string>
   <string name="shiroikuma_eim_warn_nodir">No export directory set.</string>

@@ -35,7 +35,7 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * The export directory — a folder picked through the Storage Access
+ * The export directory — a directory picked through the Storage Access
  * Framework — and everything the page, the panel and the automation side
  * do with it, over plain {@link DocumentsContract} (no AndroidX
  * {@code DocumentFile} in this build).
@@ -99,7 +99,7 @@ public final class SafDir
   }
 
   /**
-   * Persist a folder the picker just returned: take the persistable
+   * Persist a directory the picker just returned: take the persistable
    * read+write grant so it survives reboots, then remember the Uri.
    */
   public static void
@@ -128,7 +128,7 @@ public final class SafDir
   /**
    * Hold on to a tree this install may access.  Returns whether a persisted
    * grant is now held; a Uri from another install answers false, which is
-   * the cue to keep it as a remembered folder, never to drop it.
+   * the cue to keep it as a remembered directory, never to drop it.
    */
   public static boolean
   reclaim (Context context, Uri uri)
@@ -184,7 +184,7 @@ public final class SafDir
   /**
    * Best-effort real filesystem path of a tree (primary storage only; an
    * sd-card volume has no stable mount path and answers null).  Needs no
-   * grant — that is how a merely remembered folder can still be named.
+   * grant — that is how a merely remembered directory can still be named.
    */
   public static String
   absolutePathOf (Uri treeUri, String fileName)
@@ -223,7 +223,7 @@ public final class SafDir
     return abs != null ? abs : lastSegment (uri);
   }
 
-  /** A remembered-but-ungranted folder's name (restored from a backup, or reinstalled), or null.  */
+  /** A remembered-but-ungranted directory's name (restored from a backup, or reinstalled), or null.  */
   public static String
   rememberedDirLabel (Context context)
   {

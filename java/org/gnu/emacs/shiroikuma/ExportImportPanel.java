@@ -206,7 +206,7 @@ public final class ExportImportPanel
     setBusy (mBusy);
   }
 
-  /** The folder box: bordered, clearly tappable — small label over the value, red when unset.  */
+  /** The directory box: bordered, clearly tappable — small label over the value, red when unset.  */
   private View
   dirBox ()
   {
@@ -825,7 +825,7 @@ public final class ExportImportPanel
 
   // ---- the export directory --------------------------------------------------------------------
 
-  /** Called by the host after the SAF folder picker returns (already stored).  */
+  /** Called by the host after the SAF directory picker returns (already stored).  */
   public void
   onDirPicked ()
   {
