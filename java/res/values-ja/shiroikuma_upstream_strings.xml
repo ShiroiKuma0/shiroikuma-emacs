@@ -1,0 +1,28 @@
+<!-- Japanese translation of upstream's values/strings.xml, added by
+     the shiroikuma-emacs fork (白い熊 GNU Emacs); upstream has none.
+
+This file is part of the shiroikuma-emacs fork of GNU Emacs
+(https://github.com/ShiroiKuma0/shiroikuma-emacs).
+
+GNU Emacs is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNU Emacs is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>. -->
+
+<resources>
+  <string name="start_quick_title">-Q を付けて Emacs を再起動</string>
+  <string name="start_quick_caption">Emacs を再起動しますが、サイトの Lisp と初期化ファイルは読み込みません。</string>
+  <string name="start_debug_init_title">--debug-init を付けて Emacs を再起動</string>
+  <string name="start_debug_init_caption">Emacs を再起動し、初期化ファイルの読み込み中にエラーが起きたらデバッガを表示します。</string>
+  <string name="erase_dump_title">ダンプファイルを削除</string>
+  <string name="erase_dump_caption">Emacs のインストール時に作られたダンプ状態を削除します。</string>
+  <string name="shared_user_name">Emacs の共有ユーザー</string>
+</resources>

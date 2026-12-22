@@ -178,6 +178,11 @@ public final class EmacsWindowManager
        but arrange to start EmacsActivity.  */
     if (window.attachmentToken == -1)
       {
+	/* shiroikuma fork: Emacs was started for a background link;
+	   its initial frame waits for EmacsActivity to be opened.  */
+	if (org.gnu.emacs.shiroikuma.BackgroundLink.consumeHeadlessStart ())
+	  return;
+
 	intent = new Intent (EmacsService.SERVICE,
 			     EmacsActivity.class);
 	intent.addFlags (Intent.FLAG_ACTIVITY_NEW_TASK);

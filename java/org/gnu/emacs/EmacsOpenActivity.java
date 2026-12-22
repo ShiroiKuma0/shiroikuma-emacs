@@ -409,6 +409,16 @@ public final class EmacsOpenActivity extends Activity
 
     super.onCreate (savedInstanceState);
 
+    /* shiroikuma fork: an org-protocol link sent with the extra
+       shiroikuma.emacs.extra.BACKGROUND is handed to the server
+       without this window and without raising an Emacs frame.  */
+    if (org.gnu.emacs.shiroikuma.BackgroundLink.accept (this))
+      {
+	finish ();
+	overridePendingTransition (0, 0);
+	return;
+      }
+
     /* Obtain the intent that started Emacs.  */
     intent = getIntent ();
     action = intent.getAction ();

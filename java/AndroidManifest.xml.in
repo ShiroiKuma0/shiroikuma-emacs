@@ -251,6 +251,18 @@ along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>. -->
 		 android:resource="@xml/shortcuts"/>
     </activity>
 
+    <!-- shiroikuma fork: the door for org-protocol links that must not
+         show anything (VIEW + the boolean extra
+         shiroikuma.emacs.extra.BACKGROUND).  No intent filter: it is
+         addressed by name, and offered in no chooser.  -->
+
+    <activity android:name="org.gnu.emacs.shiroikuma.BackgroundLinkActivity"
+	      android:theme="@android:style/Theme.NoDisplay"
+	      android:taskAffinity="emacs.background_link"
+	      android:excludeFromRecents="true"
+	      android:noHistory="true"
+	      android:exported="true"/>
+
     <activity android:name="org.gnu.emacs.EmacsOpenActivity"
 	      android:taskAffinity="emacs.open_dialog"
 	      android:excludeFromRecents="true"

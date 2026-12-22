@@ -1,0 +1,128 @@
+<!-- Japanese string resources of the shiroikuma-emacs fork (白い熊 GNU Emacs).
+
+This file is part of the shiroikuma-emacs fork of GNU Emacs
+(https://github.com/ShiroiKuma0/shiroikuma-emacs).  Upstream's
+strings.xml stays untouched; everything user-visible that names the
+application lives here, so that the label of the installed package
+(shiroikuma.emacs, beside the stock org.gnu.emacs) is one resource.
+
+GNU Emacs is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+GNU Emacs is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>. -->
+
+
+<!-- Every key of values/shiroikuma_strings.xml has its translation
+     here; keep the two files in step.  -->
+
+<resources>
+  <string name="shiroikuma_app_name">白い熊 GNU Emacs</string>
+  <string name="shiroikuma_ui_title">白い熊 GNU Emacs UI</string>
+  <string name="shiroikuma_service_name">白い熊 GNU Emacs のサービス</string>
+  <string name="shiroikuma_documents_title">白い熊 GNU Emacs</string>
+  <string name="shiroikuma_documents_summary">白い熊 GNU Emacs のホームディレクトリ</string>
+  <string name="shiroikuma_notification_channel">白い熊 GNU Emacs の常駐サービス</string>
+
+  <!-- Section headings.  -->
+  <string name="shiroikuma_section_eim">書き出し・読み込み</string>
+  <string name="shiroikuma_section_options">Emacs のオプション</string>
+  <string name="shiroikuma_section_look">外観</string>
+  <string name="shiroikuma_section_reset">初期化</string>
+
+  <!-- Export / Import rows and panel.  -->
+  <string name="shiroikuma_eim_entry">書き出し・読み込み…</string>
+  <string name="shiroikuma_eim_entry_desc">このアプリの設定と Emacs のホームディレクトリ全体を ZIP 一つにバックアップし、そこから復元します。</string>
+  <string name="shiroikuma_eim_title">書き出し・読み込み</string>
+  <string name="shiroikuma_eim_desc">持ち出すものに印を付けて、ZIP 一つに書き出します。読み込みでは、印を付けたものだけを復元します。</string>
+  <string name="shiroikuma_eim_dir">書き出し先のディレクトリ</string>
+  <string name="shiroikuma_eim_dir_unset">未設定 — 押すとディレクトリを選べます</string>
+  <string name="shiroikuma_eim_dir_regrant">インストールでアクセス権が失われました — 押すと選び直せます</string>
+  <string name="shiroikuma_eim_last_title">最後の書き出し</string>
+  <string name="shiroikuma_eim_warn_nodir">書き出し先のディレクトリが設定されていません。</string>
+  <string name="shiroikuma_eim_warn_regrant">書き出し先のディレクトリを選び直す必要があります。</string>
+  <string name="shiroikuma_eim_warn_none">このディレクトリにはまだバックアップがありません。</string>
+  <string name="shiroikuma_eim_last">最後のバックアップ：%1$s</string>
+  <string name="shiroikuma_eim_last_size">%1$s · %2$s</string>
+  <string name="shiroikuma_eim_querying">調べています…</string>
+  <string name="shiroikuma_eim_select_all">全選択</string>
+  <string name="shiroikuma_eim_export">書き出し</string>
+  <string name="shiroikuma_eim_import">読み込み</string>
+  <string name="shiroikuma_eim_exporting">書き出しています…</string>
+  <string name="shiroikuma_eim_importing">読み込んでいます…</string>
+  <string name="shiroikuma_eim_progress">%1$s ファイル %2$d/%3$d · %4$s</string>
+  <string name="shiroikuma_eim_none_selected">項目が選ばれていません。</string>
+  <string name="shiroikuma_eim_pick_backup">バックアップを選んでください</string>
+  <string name="shiroikuma_eim_browse">参照…</string>
+  <string name="shiroikuma_eim_export_done_title">書き出しが完了しました</string>
+  <string name="shiroikuma_eim_export_done_body">書き出し先：\n%1$s\n\n%2$s · %3$d 項目</string>
+  <string name="shiroikuma_eim_export_fail_title">書き出しに失敗しました</string>
+  <string name="shiroikuma_eim_export_fail">書き出しに失敗しました：%1$s</string>
+  <string name="shiroikuma_eim_import_done_title">読み込みが完了しました</string>
+  <string name="shiroikuma_eim_import_fail_title">読み込みに失敗しました</string>
+  <string name="shiroikuma_eim_import_fail">読み込みに失敗しました：%1$s</string>
+  <string name="shiroikuma_eim_import_none">白い熊 GNU Emacs のバックアップではありません。</string>
+  <string name="shiroikuma_eim_import_nothing">復元するものがありません。</string>
+  <string name="shiroikuma_eim_import_hint">復元したファイルは、Emacs を次に起動したときに読み込まれます。</string>
+  <string name="shiroikuma_eim_close">閉じる</string>
+  <string name="shiroikuma_eim_start_emacs">Emacs を起動</string>
+  <string name="shiroikuma_eim_running_title">Emacs が動いています</string>
+  <string name="shiroikuma_eim_running_body">Emacs が動いている間は、ホームディレクトリを復元できません。Emacs をここで終了し — 保存していないバッファは失われます — このページで復元を続けます。</string>
+  <string name="shiroikuma_eim_running_go">終了して復元</string>
+  <string name="shiroikuma_eim_restoring_title">復元しています…</string>
+  <string name="shiroikuma_eim_restoring_body">バックアップを復元しています。終わるまで Emacs を起動しないでください。</string>
+  <string name="shiroikuma_eim_cat_settings">設定</string>
+  <string name="shiroikuma_eim_cat_data_home">ホームディレクトリ（~/.emacs.d、初期化ファイル、パッケージ）</string>
+  <string name="shiroikuma_eim_summary_files">%1$s：%2$d ファイル、%3$s</string>
+  <string name="shiroikuma_eim_summary_skipped">ソケット・デバイス %1$d 個を飛ばしました</string>
+
+  <!-- Automation rows (sister-app backup contract v2).  -->
+  <string name="shiroikuma_auto_switch">自動化による書き出し</string>
+  <string name="shiroikuma_auto_switch_desc">姉妹アプリ（白い熊 応用管理、白い熊 自由作業盤）が、画面なしでこのアプリの書き出しを動かし、データをバックアップできます。既定で入です。</string>
+  <string name="shiroikuma_auto_require_token">認証トークンを使いますか？</string>
+  <string name="shiroikuma_auto_require_token_desc">切：どの姉妹アプリも自動化を動かせます。入：呼び出し元は下のトークンも示さなければなりません。データの受け渡し口は、どちらの場合も呼び出し元のパッケージ名と署名を確かめます。</string>
+  <string name="shiroikuma_auto_token">認証トークン</string>
+  <string name="shiroikuma_auto_regenerate">再生成</string>
+  <string name="shiroikuma_auto_token_copied">トークンを複写しました。</string>
+  <string name="shiroikuma_auto_token_regen_title">トークンを再生成しますか？</string>
+  <string name="shiroikuma_auto_token_regen_msg">古いトークンはすぐに使えなくなります。白い熊 自由作業盤 に貼り付けてあるものは、すべて更新しなければなりません。</string>
+  <string name="shiroikuma_auto_token_regenerated">新しいトークンを生成しました — 貼り付けてあるものを更新してください。</string>
+
+  <!-- BackupService.  -->
+  <string name="shiroikuma_backup_channel">白い熊 GNU Emacs のバックアップ</string>
+  <string name="shiroikuma_auto_notif_export">姉妹アプリのためにバックアップしています…</string>
+  <string name="shiroikuma_auto_notif_import">姉妹アプリから復元しています…</string>
+  <string name="shiroikuma_auto_notif_spooling">書庫を受け取っています…</string>
+
+  <!-- Background links.  -->
+  <string name="shiroikuma_link_channel">白い熊 GNU Emacs 背後で受け取るリンク</string>
+  <string name="shiroikuma_link_fail_title">リンクを Emacs に渡せませんでした</string>
+  <string name="shiroikuma_link_fail_start">Emacs を起動できませんでした：%1$s</string>
+  <string name="shiroikuma_link_fail_timeout">Emacs のサーバーが %1$d 秒以内に応答しませんでした。初期化ファイルに (server-start) はありますか？</string>
+
+  <!-- Emacs options.  -->
+  <string name="shiroikuma_opt_dump_removed">ダンプファイルを削除しました。</string>
+  <string name="shiroikuma_opt_dump_missing">削除するダンプファイルがありません。</string>
+
+  <!-- Appearance.  -->
+  <string name="shiroikuma_look_black_bars">システムバーを黒にする</string>
+  <string name="shiroikuma_look_black_bars_desc">Emacs の後ろのステータスバーとナビゲーションバーを黒く塗ります。</string>
+  <string name="shiroikuma_look_keep_screen_on">Emacs が前面にある間は画面を消さない</string>
+  <string name="shiroikuma_look_keep_screen_on_desc">切：画面はいつもどおり時間が来ると消えます。</string>
+  <string name="shiroikuma_look_caption">フォント、色、カーソル、キーボードは Emacs 自身のものです — Lisp（init.el、custom-set-faces）で設定してください。</string>
+
+  <!-- Reset.  -->
+  <string name="shiroikuma_reset_row">このページを初期化</string>
+  <string name="shiroikuma_reset_row_desc">外観のスイッチと書き出し先のディレクトリを忘れます。自動化の設定とホームディレクトリはそのままです。</string>
+  <string name="shiroikuma_reset_confirm_title">UI のページを初期化しますか？</string>
+  <string name="shiroikuma_reset_confirm_msg">外観のスイッチは既定に戻り、書き出し先のディレクトリは忘れられます。自動化のスイッチ、トークン、~/ には触れません。</string>
+  <string name="shiroikuma_reset_done">初期化しました。</string>
+  <string name="shiroikuma_reset_go">初期化</string>
+</resources>

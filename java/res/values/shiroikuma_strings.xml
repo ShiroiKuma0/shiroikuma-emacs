@@ -115,6 +115,13 @@ along with GNU Emacs.  If not, see <https://www.gnu.org/licenses/>. -->
   <string name="shiroikuma_auto_notif_import">Restoring from a sister app…</string>
   <string name="shiroikuma_auto_notif_spooling">Receiving the archive…</string>
 
+  <!-- Background links (org.gnu.emacs.shiroikuma.BackgroundLink): the
+       channel of the failure notification and its texts.  -->
+  <string name="shiroikuma_link_channel">白い熊 GNU Emacs background links</string>
+  <string name="shiroikuma_link_fail_title">The link did not reach Emacs</string>
+  <string name="shiroikuma_link_fail_start">Emacs could not be started: %1$s</string>
+  <string name="shiroikuma_link_fail_timeout">The Emacs server did not answer within %1$d seconds. Is (server-start) in the init file?</string>
+
   <!-- Emacs options: the three stock rows reuse upstream's
        start_quick_*, start_debug_init_* and erase_dump_* strings.  -->
   <string name="shiroikuma_opt_dump_removed">Dump file removed.</string>
