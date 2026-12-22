@@ -140,9 +140,14 @@ public final class EmacsDialogButtonLayout extends ViewGroup
 	      view.measure (tempSpec, spec);
 	  }
 
-	/* Now assign this view its position.  */
-	view.layout (x, y, x + view.getMeasuredWidth (),
-		     y + view.getMeasuredHeight ());
+	/* Now assign this view its position.
+
+	   shiroikuma fork: from the right -- the first button, the
+	   main action, stands at the right end of the first row, and
+	   every row is filled from the right, as the platform does
+	   with up to three buttons.  */
+	view.layout (width - x - view.getMeasuredWidth (), y,
+		     width - x, y + view.getMeasuredHeight ());
 
 	/* And move on to the next widget.  */
 	height = Math.max (height, view.getMeasuredHeight ());

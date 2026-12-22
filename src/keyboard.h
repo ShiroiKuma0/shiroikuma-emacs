@@ -391,6 +391,13 @@ extern void unuse_menu_items (void);
 #ifndef HAVE_NTGUI
 #if defined (USE_GTK) || defined (HAVE_NS)
 # define ENCODE_MENU_STRING(str) ENCODE_UTF_8 (str)
+#elif defined HAVE_ANDROID
+/* shiroikuma fork: androidmenu.c converts every menu and dialog
+   string itself (android_build_string), from Emacs's internal
+   representation.  string_make_unibyte below would keep only the low
+   byte of each character -- "削除" became "Jd" on a dialog button --
+   and drop the text properties androidmenu.c reads.  */
+#define ENCODE_MENU_STRING(str) (str)
 #elif defined HAVE_X_I18N
 #define ENCODE_MENU_STRING(str) ENCODE_SYSTEM (str)
 #else

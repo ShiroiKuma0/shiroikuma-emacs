@@ -46,7 +46,9 @@ import org.gnu.emacs.R;
  * the yellow frame of {@code ShiroikumaDialog}, yellow title and text,
  * and outlined pill buttons, never filled.  The first button of the
  * dialog is its main action (3 dp frame, bold); every other button has
- * the thin 1.25 dp frame.
+ * the thin 1.25 dp frame.  A button Lisp marked as destructive (the
+ * {@code shiroikuma-destructive} text property on its label) is red
+ * and always thin, wherever it stands.
  *
  * <p>Two calls from {@code EmacsDialog.toAlertDialog}: {@link #wrap}
  * on the context the dialog is built with, {@link #attach} on the
@@ -54,6 +56,10 @@ import org.gnu.emacs.R;
  */
 public final class ShiroikumaDialogLook
 {
+  /** Frame and text of a destructive button: a coral that reads well
+      on black, where the pure red of ShiroikumaLook.WARN does not.  */
+  private static final int DESTRUCTIVE = 0xFFFF6A5E;
+
   private
   ShiroikumaDialogLook ()
   {
@@ -66,9 +72,10 @@ public final class ShiroikumaDialogLook
     return new ContextThemeWrapper (context, R.style.ShiroikumaStyle);
   }
 
-  /** Paint DIALOG once it is shown.  */
+  /** Paint DIALOG once it is shown.  DESTRUCTIVE says, button by
+      button in the order Lisp gave them, which ones are red.  */
   public static void
-  attach (final AlertDialog dialog)
+  attach (final AlertDialog dialog, final boolean[] destructive)
   {
     dialog.setOnShowListener (new DialogInterface.OnShowListener () {
         @Override
@@ -77,7 +84,7 @@ public final class ShiroikumaDialogLook
         {
           try
             {
-              paint (dialog);
+              paint (dialog, destructive);
             }
           catch (RuntimeException exception)
             {
@@ -87,8 +94,14 @@ public final class ShiroikumaDialogLook
       });
   }
 
+  private static boolean
+  at (boolean[] flags, int i)
+  {
+    return flags != null && i < flags.length && flags[i];
+  }
+
   private static void
-  paint (AlertDialog dialog)
+  paint (AlertDialog dialog, boolean[] destructive)
   {
     View root, main;
     EmacsDialogButtonLayout layout;
@@ -100,9 +113,12 @@ public final class ShiroikumaDialogLook
        positive one is the first button Lisp gave.  */
 
     main = dialog.getButton (DialogInterface.BUTTON_POSITIVE);
-    pill (dialog.getButton (DialogInterface.BUTTON_POSITIVE), true);
-    pill (dialog.getButton (DialogInterface.BUTTON_NEGATIVE), false);
-    pill (dialog.getButton (DialogInterface.BUTTON_NEUTRAL), false);
+    pill (dialog.getButton (DialogInterface.BUTTON_POSITIVE), true,
+          at (destructive, 0));
+    pill (dialog.getButton (DialogInterface.BUTTON_NEGATIVE), false,
+          at (destructive, 1));
+    pill (dialog.getButton (DialogInterface.BUTTON_NEUTRAL), false,
+          at (destructive, 2));
 
     /* More than three: the buttons Emacs lays out itself.  */
 
@@ -115,7 +131,8 @@ public final class ShiroikumaDialogLook
         if (layout.getChildAt (i) instanceof Button)
           pill ((Button) layout.getChildAt (i),
                 i == 0 && (main == null
-                           || main.getVisibility () != View.VISIBLE));
+                           || main.getVisibility () != View.VISIBLE),
+                at (destructive, i));
   }
 
   private static EmacsDialogButtonLayout
@@ -159,18 +176,24 @@ public final class ShiroikumaDialogLook
   }
 
   /* Turn BUTTON into an outlined pill; MAIN gives it the thick frame
-     and bold text.  A disabled button is dim.  */
+     and bold text.  A DESTRUCTIVE button is red and never main.  A
+     disabled button is dim.  */
 
   private static void
-  pill (Button button, boolean main)
+  pill (Button button, boolean main, boolean destructive)
   {
     Context context;
     StateListDrawable states;
     float stroke;
-    int gap, side;
+    int gap, side, ink;
 
     if (button == null)
       return;
+
+    if (destructive)
+      main = false;
+
+    ink = destructive ? DESTRUCTIVE : ShiroikumaLook.INK;
 
     context = button.getContext ();
     stroke = main ? 3f : 1.25f;
@@ -181,12 +204,12 @@ public final class ShiroikumaDialogLook
     states.addState (new int[] { -android.R.attr.state_enabled, },
                      outline (context, stroke, ShiroikumaLook.DIM));
     states.addState (new int[] { },
-                     outline (context, stroke, ShiroikumaLook.INK));
+                     outline (context, stroke, ink));
 
     button.setAllCaps (false);
     button.setTextColor (new ColorStateList (new int[][] {
           { -android.R.attr.state_enabled, }, { }, },
-        new int[] { ShiroikumaLook.DIM, ShiroikumaLook.INK, }));
+        new int[] { ShiroikumaLook.DIM, ink, }));
     button.setTypeface (null, main ? Typeface.BOLD : Typeface.NORMAL);
     button.setStateListAnimator (null);
 
@@ -194,8 +217,8 @@ public final class ShiroikumaDialogLook
        places its buttons edge to edge.  */
     button.setBackground
       (new InsetDrawable (new RippleDrawable
-                          (ColorStateList.valueOf ((ShiroikumaLook.INK
-                                                    & 0x00FFFFFF) | 0x33000000),
+                          (ColorStateList.valueOf ((ink & 0x00FFFFFF)
+                                                   | 0x33000000),
                            states, null),
                           gap, gap, gap, gap));
     button.setPadding (side + gap, button.getPaddingTop (),

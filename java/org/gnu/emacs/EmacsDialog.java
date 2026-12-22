@@ -88,6 +88,9 @@ public final class EmacsDialog implements DialogInterface.OnDismissListener
     /* Whether or not the button is enabled.  */
     public boolean enabled;
 
+    /* shiroikuma fork: whether the button destroys something.  */
+    public boolean destructive;
+
     @Override
     public void
     onClick (View view)
@@ -137,6 +140,31 @@ public final class EmacsDialog implements DialogInterface.OnDismissListener
     button.id = id;
     button.enabled = !disable;
     buttons.add (button);
+  }
+
+  /* shiroikuma fork: mark the button added last as one that destroys
+     something.  Called from android_dialog_show for a label with the
+     `shiroikuma-destructive' text property.  */
+
+  public void
+  shiroikumaMarkDestructive ()
+  {
+    if (!buttons.isEmpty ())
+      buttons.get (buttons.size () - 1).destructive = true;
+  }
+
+  private boolean[]
+  shiroikumaDestructive ()
+  {
+    boolean[] flags;
+    int i;
+
+    flags = new boolean[buttons.size ()];
+
+    for (i = 0; i < flags.length; ++i)
+      flags[i] = buttons.get (i).destructive;
+
+    return flags;
   }
 
   /* Turn this dialog into an AlertDialog for the specified
@@ -287,7 +315,8 @@ public final class EmacsDialog implements DialogInterface.OnDismissListener
       }
 
     /* shiroikuma fork: see above.  */
-    org.gnu.emacs.shiroikuma.ShiroikumaDialogLook.attach (dialog);
+    org.gnu.emacs.shiroikuma.ShiroikumaDialogLook.attach
+      (dialog, shiroikumaDestructive ());
 
     return dialog;
   }

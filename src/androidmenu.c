@@ -604,6 +604,9 @@ struct android_emacs_dialog
   jmethodID create_dialog;
   jmethodID add_button;
   jmethodID display;
+
+  /* shiroikuma fork: marks the button added last as destructive.  */
+  jmethodID shiroikuma_mark_destructive;
 };
 
 /* Identifiers associated with the EmacsDialog class.  */
@@ -645,6 +648,8 @@ android_init_emacs_dialog (void)
 		      "Ljava/lang/String;I)Lorg/gnu/emacs/EmacsDialog;");
   FIND_METHOD (add_button, "addButton", "(Ljava/lang/String;IZ)V");
   FIND_METHOD (display, "display", "()Z");
+  FIND_METHOD (shiroikuma_mark_destructive, "shiroikumaMarkDestructive",
+	       "()V");
 
 #undef FIND_METHOD
 #undef FIND_METHOD_STATIC
@@ -745,6 +750,24 @@ android_dialog_show (struct frame *f, Lisp_Object title,
 					    (jboolean) NILP (enable));
 	  android_exception_check ();
 	  ANDROID_DELETE_LOCAL_REF (temp);
+
+	  /* shiroikuma fork: a label whose first character has a
+	     non-nil `shiroikuma-destructive' text property names an
+	     action that destroys something; its button is drawn in
+	     red and never as the main one.  */
+
+	  if (STRINGP (item_name) && SCHARS (item_name) > 0
+	      && !NILP (Fget_text_property (make_fixnum (0),
+					    Qshiroikuma_destructive,
+					    item_name)))
+	    {
+	      method = dialog_class.shiroikuma_mark_destructive;
+	      (*env)->CallNonvirtualVoidMethod (env, dialog,
+						dialog_class.class,
+						method);
+	      android_exception_check ();
+	    }
+
 	  i += MENU_ITEMS_ITEM_LENGTH;
 	}
     }
@@ -857,4 +880,7 @@ void
 syms_of_androidmenu (void)
 {
   defsubr (&Smenu_or_popup_active_p);
+
+  /* shiroikuma fork: see android_dialog_show.  */
+  DEFSYM (Qshiroikuma_destructive, "shiroikuma-destructive");
 }
