@@ -10,7 +10,7 @@ A fork of [GNU Emacs](https://github.com/emacs-mirror/emacs) (the mirror of Sava
 
 Installs **side-by-side** with the stock GNU Emacs (app id `shiroikuma.emacs`, next to `org.gnu.emacs`). The whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+003`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
+**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+005`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
 
 </div>
 
@@ -108,6 +108,8 @@ on, the link must carry it.
 
 The dialogs Emacs raises from Lisp — `x-popup-dialog`, and `yes-or-no-p` after a touch — are a
 black panel with a yellow frame and outlined pill buttons, the first button as the main action.
+The main action stands on the right, and a button Lisp marks as destructive —
+`(propertize "削除" 'shiroikuma-destructive t)` — is coral and never the main one.
 The whole app is translated into Japanese.
 
 ---

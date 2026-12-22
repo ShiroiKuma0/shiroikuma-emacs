@@ -7,6 +7,26 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-20.12-47.g748486d7+005 — 2026-12-22
+
+### 白い熊 GNU Emacs
+
+- Fix: the button labels of a dialog raised from Lisp show their real text. Every character
+  outside Latin-1 was cut to its low byte — “削除” appeared as “Jd”, “取消” as one stray glyph —
+  because upstream’s `ENCODE_MENU_STRING` ended in `string_make_unibyte` on Android; it now
+  hands the string on unchanged. The pane and item names of an alist-style `x-popup-menu` had
+  the same fault and are corrected with it. The message text was never affected.
+- New: Lisp can mark a dialog button as destructive with a text property on its label —
+  `(propertize "削除" 'shiroikuma-destructive t)`. Such a button has a coral frame and coral
+  text (`#FF6A5E`) and always the thin frame and normal weight, even as the first button.
+  `x-popup-dialog` returns what it returned before; other builds of Emacs ignore the property.
+- Change: a dialog with four or more buttons is laid out from the right — the first button,
+  the main action, stands at the right end of the first row and every row fills from the
+  right, as the platform already does with up to three buttons.
+- Build `+004` (2026-12-22, `versionCode 320050028`) first carried all three, with the
+  destructive button in red `#FF5252`; it was delivered but not released. This release is
+  `versionCode 320050029`.
+
 ## 32.0.50+2026-12-20.12-47.g748486d7+003 — 2026-12-22
 
 ### 白い熊 GNU Emacs
