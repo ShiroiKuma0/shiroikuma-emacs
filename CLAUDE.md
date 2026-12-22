@@ -49,6 +49,9 @@ the whole development cycle, so the literal alone says nothing about how current
 | 白い熊 GNU Emacs UI page | `org.gnu.emacs.shiroikuma.ShiroikumaUiActivity` (plain `Activity`, programmatic views, house look, theme `ShiroikumaStyle`): Export / Import · Emacs options (the three stock rows re-implemented — `EmacsPreferencesActivity.java` / `res/xml/preferences.xml` stay compiled but unreferenced) · Appearance · Reset. Opens from the 白い熊 GNU Emacs UI launcher entry (`EmacsLauncherPreferencesActivity extends ShiroikumaUiActivity`), from Settings › App info › App settings (`APPLICATION_PREFERENCES`), and from a long-press on the Emacs icon (static shortcut) | `java/org/gnu/emacs/shiroikuma/{ShiroikumaUiActivity,ShiroikumaLook,ShiroikumaPrefs}.java`, `java/res/values/shiroikuma_style.xml`, `java/res/drawable/shiroikuma_dialog_bg.xml`, `java/res/xml/shortcuts.xml`, strings in `shiroikuma_strings.xml`; upstream hooks: `EmacsLauncherPreferencesActivity.java` (the `extends`), `EmacsActivity.java` (`ShiroikumaPrefs.applyWindowPrefs (this)` after `setContentView`), `AndroidManifest.xml.in` (the two activities' class/theme, the `android.app.shortcuts` meta-data on `EmacsActivity`) |
 | Export / Import (+ tar backup of ~) | `ExportImportPanel` (the family panel) over the `EmacsBackup` engine: one `shiroikuma-emacs_<yyyy-MM-dd_HH-mm-ss>.zip` written as `.part` and renamed on completion; `manifest.json` first, `settings.json`, `data.home.tar` (DEFLATE `BEST_SPEED`, in-tree `TarWriter`/`TarReader`: ustar + GNU LongLink, `Os.lstat` modes/mtimes, symlinks, sockets skipped, `files/emacs-*.pdmp` excluded). Import while Emacs runs = spool + `pending_import` marker + relaunch of the page with `System.exit(0)` (upstream's own restart trick), restore in the fresh process | `java/org/gnu/emacs/shiroikuma/{ExportImportPanel,EmacsBackup,TarWriter,TarReader,SafDir}.java` |
 | Automation (sister-app contract v2) | **Done (Phase 4a + 4b).** The three rows on the page + `AutomationAuth` (prefs `shiroikuma_automation`); the §1 door `StateExportReceiver` (`shiroikuma.emacs.action.EXPORT_STATE` / `LIST_CATEGORIES` / `CANCEL_EXPORT`, exported, no permission); the §2a door `AutomationProvider` (authority `shiroikuma.emacs.automation`, `describe` / `export` / `import` / `cancel`, caller pinned by `AutomationCallers`); both run in `BackupService` (`dataSync`, unexported); `AutomationJobs` (job ids + cancel flags), `AutomationProgress` (the one §3 sender); manifest `<queries>` for both callers + the three `shiroikuma.automation.*` `<meta-data>` ints (contract 2, format 1, min_format 1) | `java/org/gnu/emacs/shiroikuma/{AutomationAuth,AutomationCallers,AutomationJobs,AutomationProgress,StateExportReceiver,AutomationProvider,BackupService}.java`, `java/AndroidManifest.xml.in` (the `shiroikuma fork: … automation contract v2` block after `EmacsDocumentsProvider`, the `<queries>` before `<application>`), `shiroikuma_strings.xml` (`shiroikuma_backup_channel`, `shiroikuma_auto_notif_*`) |
+| Background links | `org-protocol://` links taken without a window and without raising a frame: `BackgroundLink` (the contract, emacsclient runner, headless start, failure notification on channel `shiroikuma_link`) + `BackgroundLinkActivity` (`Theme.NoDisplay`, exported, no intent filter). See “Background links” below | `java/org/gnu/emacs/shiroikuma/{BackgroundLink,BackgroundLinkActivity}.java`; upstream hooks: `EmacsOpenActivity.java` (`BackgroundLink.accept (this)` right after `super.onCreate`), `EmacsWindowManager.java` (`BackgroundLink.consumeHeadlessStart ()` in `registerWindow`'s initial-frame branch), `AndroidManifest.xml.in` (the activity before `EmacsOpenActivity`); strings `shiroikuma_link_*` |
+| Emacs dialogs | `x-popup-dialog` / `yes-or-no-p` dialogs in the house look: `ShiroikumaDialogLook.wrap` (context with `ShiroikumaStyle`, whose `alertDialogTheme` is `ShiroikumaDialog`) and `.attach` (on show: yellow title/message, outlined pills — first button 3 dp + bold, the rest 1.25 dp; also the buttons of `EmacsDialogButtonLayout` for more than three) | `java/org/gnu/emacs/shiroikuma/ShiroikumaDialogLook.java`; upstream hook: `EmacsDialog.java` `toAlertDialog` (the `wrap` line after the `EmacsStyle` wrapper, the `attach` line before `return dialog`) |
+| Japanese | every string has its translation: `java/res/values-ja/shiroikuma_strings.xml` (ours, same key set as `values/shiroikuma_strings.xml`) and `java/res/values-ja/shiroikuma_upstream_strings.xml` (upstream's `values/strings.xml`, which has no Japanese) | check: the key sets of `res/values/*strings.xml` and `res/values-ja/*.xml` are equal |
 | Version tail | `versionName = "<AC_INIT>+<pin>+NNN"`, `versionCode = FORK_VERSION_CODE` (a plain number) | `build-fork.sh` → `make FORK_VERSION_NAME= FORK_VERSION_CODE=`; `BUILD_NUMBER` and `FORK_VERSION_CODE` in `fork.properties` |
 | Signing | gitignored `keystore.properties` → `~/.android-keystores/shiroikuma-emacs-termux.jks` (alias `Emacs keystore`, with the space) | `build-fork.sh` exports `FORK_KEYSTORE*`; `java/Makefile.in` `SIGN_EMACS` / `SIGN_EMACS_V2` |
 | Fork links | `https://github.com/ShiroiKuma0/shiroikuma-emacs` (+ `/releases`) | root `README` fork header (prepended above upstream's text), `java/res/values/shiroikuma_strings.xml` header; the app itself shows no repo URL anywhere (upstream has none either) |
@@ -129,7 +132,7 @@ would police our fork commits with GNU's ChangeLog rules.
 | C side of the port (JNI, GUI, VFS, fonts) | `src/android*.c`, `src/android*.h`, `src/sfnt*.c` (the in-tree TrueType renderer), `src/android-emacs.c` (the `emacs` wrapper binary) |
 | Android terminal in Lisp | `lisp/term/android-win.el` |
 | Cross build + ndk-build emulation | `cross/`, `m4/ndk-build.m4`, `exec/` (the `exec1`/`loader` helpers that run binaries on Android 10+) |
-| Our layer | `java/Makefile.in` fork block, `build-fork.sh`, `fork.properties`, `CLAUDE.md`, `CHANGELOG-shiroikuma.md`, `java/org/gnu/emacs/shiroikuma/` (the UI page, Export/Import, the tar engine, automation), `java/res/values/shiroikuma_*.xml`, `java/res/xml/shortcuts.xml` |
+| Our layer | `java/Makefile.in` fork block, `build-fork.sh`, `fork.properties`, `CLAUDE.md`, `CHANGELOG-shiroikuma.md`, `java/org/gnu/emacs/shiroikuma/` (the UI page, Export/Import, the tar engine, automation), `java/res/values/shiroikuma_*.xml`, `java/res/values-ja/shiroikuma_*.xml`, `java/res/xml/shortcuts.xml` |
 | Version literals (read only) | `configure.ac` `AC_INIT`, `java/AndroidManifest.xml.in` `Version-code:` trailer |
 
 On the phone, `HOME` is `/data/data/shiroikuma.emacs/files` (the C side derives it from
@@ -197,6 +200,26 @@ no AndroidX — SAF via `DocumentsContract` + `startActivityForResult`, dialogs 
   export directory or `path` with All-files access): `am broadcast --include-stopped-packages -a
   shiroikuma.emacs.action.LIST_CATEGORIES -p shiroikuma.emacs --es reply_action X --es reply_package Y --es
   reply_id Z`. Real verification is 自由作業盤's 保存復元 batch and 応用管理's data backup.
+
+### Background links (`BackgroundLink`)
+
+- **Contract:** `android.intent.action.VIEW`, data `org-protocol://…`, boolean extra
+  `shiroikuma.emacs.extra.BACKGROUND` = true, to `shiroikuma.emacs/org.gnu.emacs.shiroikuma.BackgroundLinkActivity`
+  (no window at all) or `shiroikuma.emacs/org.gnu.emacs.EmacsOpenActivity` (finishes inside `onCreate`).
+  While «Use authorization token?» is on, the string extra `token` must hold the automation token.
+  Not granted (no extra, other scheme, bad token) = an ordinary link: Emacs comes to the front.
+- **Emacs running:** `libemacsclient.so --timeout=10 --no-wait --reuse-frame <link>` on a worker
+  thread (deliveries serialized, in order); nothing else. Whether a frame is raised is then up
+  to the Lisp handler of the link.
+- **Emacs not running:** `EmacsService.startEmacsService` from the activity's `onCreate` (a
+  foreground service cannot start from the background), no `EmacsActivity`; `consumeHeadlessStart`
+  suppresses, once and for 120 s, the `EmacsActivity` start `registerWindow` makes for the initial
+  frame, which stays unattached until Emacs is opened. The client is retried every 1.5 s while it
+  fails fast (< 5 s: server not there yet), `--timeout=60`, up to 120 s; a slow failure is never
+  retried (the link may have been delivered). Needs `(server-start)` in the init file.
+- **Failure:** a notification (channel `shiroikuma_link`, default importance, ids from 4300) with
+  emacsclient's stderr (`<cache>/emacsclient-background.txt`) and the link; a toast if the app may
+  not post notifications.
 
 ## Hard rules
 

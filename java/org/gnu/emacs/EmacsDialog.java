@@ -169,6 +169,11 @@ public final class EmacsDialog implements DialogInterface.OnDismissListener
 
     context = new ContextThemeWrapper (context, R.style.EmacsStyle);
 
+    /* shiroikuma fork: the house look -- our dialog theme here, and
+       outlined pill buttons once the dialog is shown (see the end
+       of this function).  */
+    context = org.gnu.emacs.shiroikuma.ShiroikumaDialogLook.wrap (context);
+
     size = buttons.size ();
     styleId = -1;
 
@@ -280,6 +285,9 @@ public final class EmacsDialog implements DialogInterface.OnDismissListener
 	    layout.addView (buttonView);
 	  }
       }
+
+    /* shiroikuma fork: see above.  */
+    org.gnu.emacs.shiroikuma.ShiroikumaDialogLook.attach (dialog);
 
     return dialog;
   }
