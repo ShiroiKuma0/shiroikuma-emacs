@@ -10,7 +10,7 @@ A fork of [GNU Emacs](https://github.com/emacs-mirror/emacs) (the mirror of Sava
 
 Installs **side-by-side** with the stock GNU Emacs (app id `shiroikuma.emacs`, next to `org.gnu.emacs`). The whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+000`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
+**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+002`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
 
 </div>
 
@@ -89,6 +89,26 @@ and a data door (content provider `shiroikuma.emacs.automation` with `describe` 
 `dataSync` foreground service with progress broadcasts and a notification. The UI page has the
 switch (*Automation export*, on by default) and an optional authorization token. This is what lets
 保存復元 (the shiroikuma-jiyusagyoban automation) and 応用管理 back the app up on a schedule.
+
+---
+
+## 🔗 org-protocol links in the background
+
+Another app can hand Emacs an `org-protocol://` link without Emacs coming to the front: send
+`android.intent.action.VIEW` with the link and the boolean extra
+`shiroikuma.emacs.extra.BACKGROUND` to `org.gnu.emacs.shiroikuma.BackgroundLinkActivity` (it never
+shows a window). A capture is filed while you stay in the app you were in. If Emacs is not
+running, it is started without a frame on screen and takes the link as soon as its server answers;
+a link that does not arrive is reported in a notification. With the authorization token switched
+on, the link must carry it.
+
+---
+
+## 🟨 Emacs's own dialogs in the house look
+
+The dialogs Emacs raises from Lisp — `x-popup-dialog`, and `yes-or-no-p` after a touch — are a
+black panel with a yellow frame and outlined pill buttons, the first button as the main action.
+The whole app is translated into Japanese.
 
 ---
 

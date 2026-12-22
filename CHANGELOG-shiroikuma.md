@@ -7,6 +7,32 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-20.12-47.g748486d7+002 — 2026-12-22
+
+### 白い熊 GNU Emacs
+
+- Change: the dialogs Emacs raises from Lisp (`x-popup-dialog`, and `yes-or-no-p` after a
+  touch) have the house look — the black panel with the yellow frame, yellow title and text,
+  and outlined pill buttons. The first button is the main action (thick frame, bold text); the
+  others have the thin frame. Answers and dismissal behave as before.
+- New: an `org-protocol://` link can be handed to Emacs **in the background** — no window, and
+  no Emacs frame brought to the front. Another app sends `android.intent.action.VIEW` with the
+  link and the boolean extra `shiroikuma.emacs.extra.BACKGROUND` to
+  `shiroikuma.emacs/org.gnu.emacs.shiroikuma.BackgroundLinkActivity` (never shows a window) or
+  to `shiroikuma.emacs/org.gnu.emacs.EmacsOpenActivity` (finishes before it draws). Links
+  without the extra behave as before.
+- New: when Emacs is not running, a background link starts it without a frame on screen; the
+  link is delivered as soon as the Emacs server answers (up to 120 seconds), and the frame
+  appears when Emacs is next opened.
+- New: a background link that does not reach Emacs is reported in a notification (channel
+  “白い熊 GNU Emacs background links”) with emacsclient’s own message; tapping it opens Emacs.
+- New: while “Use authorization token?” is on, a background link must carry the automation
+  token in the string extra `token`; without it the link is treated as an ordinary one.
+- New: the app is fully translated into Japanese — the UI page, Export / Import, the
+  automation rows, the notifications and upstream’s three “Emacs options” rows.
+- Build `+001` (2026-12-21, `versionCode 320050025`) first carried the background links and the
+  Japanese translation; it was delivered but not released. This release is `versionCode 320050026`.
+
 ## 32.0.50+2026-12-20.12-47.g748486d7+000 — 2026-12-20
 
 ### 白い熊 GNU Emacs
