@@ -10,7 +10,7 @@ A fork of [GNU Emacs](https://github.com/emacs-mirror/emacs) (the mirror of Sava
 
 Installs **side-by-side** with the stock GNU Emacs (app id `shiroikuma.emacs`, next to `org.gnu.emacs`). The whole family — Termux, Termux API, Termux X11, Termux GUI and 白い熊 GNU Emacs — shares Android UID `com.termux` and is signed with one key, so every member must come from these forks.
 
-**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+002`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
+**📥 Latest release: [`32.0.50+2026-12-20.12-47.g748486d7+003`](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases/latest)** — [all releases & APK downloads »](https://github.com/ShiroiKuma0/shiroikuma-emacs/releases)
 
 </div>
 
@@ -69,7 +69,7 @@ house black/yellow page, framework-only (no support libraries):
 
 ## 📦 Export / Import — your whole `~` in one zip
 
-Choose an export directory once (any folder the system file picker offers; shown red until set),
+Choose an export directory once (any directory the system file picker offers; shown red until set),
 tick the categories, tap **Export**: one `shiroikuma-emacs_<yyyy-MM-dd_HH-mm-ss>.zip` written as
 `.part` and renamed on completion. Inside: `manifest.json`, `settings.json` (the page's switches)
 and **`data.home.tar`** — a POSIX ustar archive of the entire Emacs home directory (`~/.emacs.d`,

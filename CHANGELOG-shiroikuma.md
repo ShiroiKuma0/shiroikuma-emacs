@@ -7,6 +7,14 @@ Emacs <range>` for what upstream newly brings. Between releases the top section 
 `## Unreleased`. Upstream GNU Emacs ships no `CHANGELOG.md`; its own history is
 `etc/NEWS` and the `ChangeLog.*` files, which are left untouched.
 
+## 32.0.50+2026-12-20.12-47.g748486d7+003 — 2026-12-22
+
+### 白い熊 GNU Emacs
+
+- Fix: the unset export directory reads “Not set — tap to choose a directory” (it said
+  “folder”); the same word is gone from the README and the code comments.
+- `versionCode 320050027`.
+
 ## 32.0.50+2026-12-20.12-47.g748486d7+002 — 2026-12-22
 
 ### 白い熊 GNU Emacs
